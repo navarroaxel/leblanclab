@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Apuntes" };
+
+const NOTES = [
+  {
+    href: "/apuntes/transformador-monofasico/ensayos-y-circuito-equivalente",
+    title: "Ensayos y circuito equivalente",
+    desc: "Valores relativos, ensayo de vacío y de cortocircuito, parámetros del circuito aproximado.",
+    phase: "Fase 1",
+  },
+  {
+    href: "/apuntes/transformador-monofasico/rendimiento-y-perdidas",
+    title: "Rendimiento y pérdidas",
+    desc: "Rendimiento vs. carga, condición de máximo y ejemplo numérico.",
+    phase: "Fase 1",
+  },
+  {
+    href: "/apuntes/transformador-monofasico/regulacion-y-fasorial",
+    title: "Regulación y diagrama fasorial",
+    desc: "Regulación exacta y aproximada, ángulo de máxima regulación.",
+    phase: "Fase 1",
+  },
+  {
+    href: "/apuntes/transformador-monofasico/temperatura-e-inversos",
+    title: "Temperatura y problemas inversos",
+    desc: "Corrección a 75 °C y obtención de P0 y Pcc desde rendimientos.",
+    phase: "Fase 1",
+  },
+];
+
+export default function Page() {
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-8">
+      <h1 className="text-2xl font-semibold tracking-tight">Apuntes</h1>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+        {NOTES.map((n) => (
+          <li key={n.href}>
+            <Link
+              href={n.href}
+              className="border-border bg-card hover:border-accent block rounded-xl border p-4"
+            >
+              <span className="text-muted text-xs">{n.phase}</span>
+              <h2 className="font-semibold">{n.title}</h2>
+              <p className="text-muted mt-1 text-sm">{n.desc}</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}

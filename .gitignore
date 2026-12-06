@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Course material: student names and copyrighted books (never publish)
+/docs/sources/

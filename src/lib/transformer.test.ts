@@ -186,3 +186,27 @@ describe("temperature correction", () => {
     expect(ref.ucc).toBeCloseTo(Math.hypot(ref.uRcc, sc.uXcc), 12);
   });
 });
+
+// Parcial 2 recup. 2023-12-19 tema A: three-phase 100 kVA 400/6600 V (Yd7).
+// Efficiency only needs total powers, so the single-phase model applies:
+// no-load 400 V / 1250 W, short-circuit 314 V / 1600 W at Icc = In.
+describe("efficiency of a three-phase transformer from total losses", () => {
+  const Sn = 100e3;
+  const p0 = 1250 / Sn;
+  const pcc = 1600 / Sn;
+
+  it("rated current, cos φ = 0.8 inductive", () => {
+    expect(efficiency(1, 0.8, p0, pcc)).toBeCloseTo(80000 / 82850, 10);
+  });
+  it("half load, cos φ = 1", () => {
+    expect(efficiency(0.5, 1, p0, pcc)).toBeCloseTo(50000 / 51650, 10);
+  });
+  it("maximum efficiency: apparent power and η at cos φ = 1", () => {
+    const c = maxEfficiencyLoad(p0, pcc);
+    expect(c * 100).toBeCloseTo(88.388, 3); // kVA
+    expect(maxEfficiency(1, p0, pcc)).toBeCloseTo(0.97245, 4);
+  });
+  it("ucc from the short-circuit voltage on the 6600 V side", () => {
+    expect(314 / 6600).toBeCloseTo(0.04758, 5);
+  });
+});

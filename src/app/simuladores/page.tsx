@@ -34,6 +34,18 @@ const SIMULADORES = [
     desc: "Potencia por unidad, carga máxima y ampliación a triángulo.",
     fase: "Fase 2",
   },
+  {
+    href: "/simuladores/maquinas-de-continua",
+    titulo: "Máquinas de corriente continua",
+    desc: "Motor derivación, generador compuesto, curva de vacío y autoexcitación.",
+    fase: "Fase 3",
+  },
+  {
+    href: "/simuladores/trafo-trifasico",
+    titulo: "Transformador trifásico",
+    desc: "Grupos de conexión, índice horario y cargas desequilibradas.",
+    fase: "Fase 3b",
+  },
 ];
 
 export default function Page() {

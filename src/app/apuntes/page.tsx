@@ -52,6 +52,24 @@ const NOTES = [
     desc: "Triángulo abierto con dos monofásicos: potencia por unidad y carga máxima.",
     phase: "Fase 2",
   },
+  {
+    href: "/apuntes/maquinas-de-continua/motor-derivacion",
+    title: "Motor de continua derivación",
+    desc: "Ecuaciones, balance de potencias, par útil vs. electromagnético.",
+    phase: "Fase 3",
+  },
+  {
+    href: "/apuntes/maquinas-de-continua/generador-y-autoexcitacion",
+    title: "Generador compuesto y autoexcitación",
+    desc: "Derivación larga y corta, curva de vacío y causas de no autoexcitación.",
+    phase: "Fase 3",
+  },
+  {
+    href: "/apuntes/transformador-trifasico/grupos-de-conexion",
+    title: "Grupos de conexión y cargas desequilibradas",
+    desc: "Índice horario, valores de fase y línea, fmm por columna y bobinados sobrecargados.",
+    phase: "Fase 3b",
+  },
 ];
 
 export default function Page() {

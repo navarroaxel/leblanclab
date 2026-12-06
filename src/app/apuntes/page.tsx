@@ -28,6 +28,30 @@ const NOTES = [
     desc: "Corrección a 75 °C y obtención de P0 y Pcc desde rendimientos.",
     phase: "Fase 1",
   },
+  {
+    href: "/apuntes/transformador-monofasico/calentamiento",
+    title: "Calentamiento del transformador",
+    desc: "θmax y τ, cómo se determinan y régimen de carga variable.",
+    phase: "Fase 2",
+  },
+  {
+    href: "/apuntes/transformador-monofasico/transformadores-en-paralelo",
+    title: "Transformadores en paralelo",
+    desc: "Condiciones, reparto de corriente, corriente circulante y fasoriales.",
+    phase: "Fase 2",
+  },
+  {
+    href: "/apuntes/reactor-con-entrehierro",
+    title: "Reactor con entrehierro",
+    desc: "Fmm, corriente magnetizante y de pérdidas, fem y circuito equivalente.",
+    phase: "Fase 2",
+  },
+  {
+    href: "/apuntes/conexion-v-v",
+    title: "Conexión V-V",
+    desc: "Triángulo abierto con dos monofásicos: potencia por unidad y carga máxima.",
+    phase: "Fase 2",
+  },
 ];
 
 export default function Page() {

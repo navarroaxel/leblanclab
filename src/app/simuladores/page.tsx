@@ -10,6 +10,30 @@ const SIMULADORES = [
     desc: "Ensayos → parámetros, regulación, rendimiento, fasorial.",
     fase: "Fase 1",
   },
+  {
+    href: "/simuladores/calentamiento",
+    titulo: "Calentamiento",
+    desc: "Sobreelevación de temperatura vs. tiempo para un régimen de carga arbitrario.",
+    fase: "Fase 2",
+  },
+  {
+    href: "/simuladores/transformadores-en-paralelo",
+    titulo: "Transformadores en paralelo",
+    desc: "Reparto de corriente, corriente circulante y fasorial de dos unidades.",
+    fase: "Fase 2",
+  },
+  {
+    href: "/simuladores/reactor",
+    titulo: "Reactor con entrehierro",
+    desc: "Corriente magnetizante, de pérdidas y fem de un núcleo con entrehierro.",
+    fase: "Fase 2",
+  },
+  {
+    href: "/simuladores/conexion-v-v",
+    titulo: "Conexión V-V",
+    desc: "Potencia por unidad, carga máxima y ampliación a triángulo.",
+    fase: "Fase 2",
+  },
 ];
 
 export default function Page() {

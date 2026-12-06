@@ -46,6 +46,18 @@ const SIMULADORES = [
     desc: "Grupos de conexión, índice horario y cargas desequilibradas.",
     fase: "Fase 3b",
   },
+  {
+    href: "/simuladores/transitorios",
+    titulo: "Transitorios del transformador",
+    desc: "Cortocircuito brusco y conexión en vacío con ángulo de cierre y flujo remanente.",
+    fase: "Fase 3b",
+  },
+  {
+    href: "/simuladores/autotransformador",
+    titulo: "Autotransformador",
+    desc: "Reductor: corrientes, fem, potencia inducida y conductiva.",
+    fase: "Fase 3b",
+  },
 ];
 
 export default function Page() {

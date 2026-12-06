@@ -54,4 +54,18 @@ Validado con las resoluciones manuscritas y los enunciados (`src/lib/three-phase
 
 Limitaciones del modelo: no hay impedancia ni corriente de vacío, así que no calcula regulación ni la tensión que se desplaza con carga desequilibrada; los esquemas de bobinados no se dibujan, solo el fasorial; no incluye las conexiones zigzag ni los grupos de horas pares con triángulo en ambos lados (Dd2, Dd4, ...).
 
-Orden sugerido para lo que queda: (1) transitorios (cortocircuito y conexión en vacío: aparecen en 3 de 5 parciales); (2) autotransformador; (3) banco Y-Δ en vacío y Scott.
+### Transitorios (hecho)
+
+`src/lib/transients.ts`: cortocircuito brusco i = √2·Icc·[sin(θ+α−φcc) − sin(α−φcc)·e^(−θ/tanφcc)] con ángulo favorable α = φcc y desfavorable α = φcc − 90°, factor de pico κ (contrastado con IEC 60909); conexión en vacío integrando dλ/dθ = sin(θ+α) − r·i(λ) con RK4 y una curva de saturación lineal con codo.
+
+Los enunciados son teóricos, sin números. Los tests contrastan la solución analítica contra una integración numérica independiente (RK4 de la ecuación diferencial), la condición favorable (sin aperiódica), el pico de 24,1·In con κ = 1,36 del trafo de 500 kVA, flujo máximo 2 + λr, el caso lineal con resistencia contra su forma cerrada, y que el flujo remanente de signo opuesto reduce la corriente.
+
+Matiz: α = φcc − 90° maximiza la componente aperiódica inicial (teoría de los apuntes), pero el pico total máximo ocurre en un ángulo apenas distinto (24,4 vs 24,1·In con el trafo de 500 kVA, 1,4 % más).
+
+Datos ilustrativos: codo, L de saturación e I0 de la conexión en vacío no vienen de ningún examen. Es un modelo simple de saturación, no una curva B-H real, y no modela el flujo remanente que queda después de desconectar.
+
+### Autotransformador (hecho)
+
+`src/lib/autotransformer.ts`: reductor ideal, monofásico o trifásico en estrella. I1 = I2/a, Ic = I2 − I1, fem serie/común, S_ind = S·(1 − 1/a), S_cond = S/a y ucc_auto = ucc·(1 − 1/a). El enunciado (2025-12-02 A, teórico 1) pide las ecuaciones sin números: los tests verifican las identidades (equilibrio de fmm, las dos partes transforman la misma potencia, fem por espira igual) y la ucc se contrasta con la caída de tensión en la parte serie. Los ejemplos numéricos son propios. No modela impedancia ni pérdidas por separado; la relación de ucc supone los mismos bobinados conectados como transformador de dos bobinados.
+
+Orden sugerido para lo que queda: banco Y-Δ de monofásicos en vacío (triángulo abierto y cerrado) y conexión Scott.

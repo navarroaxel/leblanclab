@@ -70,6 +70,18 @@ const NOTES = [
     desc: "Índice horario, valores de fase y línea, fmm por columna y bobinados sobrecargados.",
     phase: "Fase 3b",
   },
+  {
+    href: "/apuntes/transformador-monofasico/transitorios",
+    title: "Transitorios: cortocircuito y conexión en vacío",
+    desc: "Ecuación diferencial, solución, τ, ángulo de cierre y flujo remanente.",
+    phase: "Fase 3b",
+  },
+  {
+    href: "/apuntes/autotransformador",
+    title: "Autotransformador reductor",
+    desc: "Fem, fmm, corrientes, tensiones y potencias; ventajas y desventajas.",
+    phase: "Fase 3b",
+  },
 ];
 
 export default function Page() {

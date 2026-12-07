@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Rich } from "@/components/Tex";
 
 export interface DefenseQuestion {
@@ -7,6 +8,10 @@ export interface DefenseQuestion {
   answer: string;
   /** why: the reasoning that lets you answer variants of the same question */
   why: string;
+  /** where it was asked, e.g. "Parcial 2 · 2025" (shown as a small tag) */
+  source?: string;
+  /** link to the note that derives it */
+  see?: { href: string; label: string };
 }
 
 /**
@@ -30,6 +35,23 @@ export function Defense({ items }: { items: DefenseQuestion[] }) {
               <p className="text-muted">
                 <Rich text={q.why} />
               </p>
+              {(q.source || q.see) && (
+                <p className="flex flex-wrap items-center gap-2 text-xs">
+                  {q.source && (
+                    <span className="rounded-full border border-border px-2 py-0.5 text-muted">
+                      {q.source}
+                    </span>
+                  )}
+                  {q.see && (
+                    <Link
+                      href={q.see.href}
+                      className="text-accent hover:underline"
+                    >
+                      {q.see.label} →
+                    </Link>
+                  )}
+                </p>
+              )}
             </div>
           </details>
         </li>

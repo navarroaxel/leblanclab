@@ -26,7 +26,7 @@ Prettier uses `prettier-plugin-tailwindcss` with `tailwindStylesheet` pointing t
 ## Language rules
 
 - **Code and comments are in English**: identifiers, types, file names under `src/`, test names, commit messages.
-- **Everything the visitor reads is in Spanish**: UI text, page titles/metadata and chart labels. The top-level route segments are in English by the author's choice: `/notes` (folder `src/app/notes`), `/simulators` (folder `src/app/simulators`) and `/labs` (folder `src/app/labs`). Everything below them keeps Spanish slugs (`/simulators/transformador-monofasico`, `/notes/conexion-scott`, `/labs/maquinas-de-continua`), and the labels shown in the menu and the titles stay «Apuntes», «Simuladores» and «Labs».
+- **Everything the visitor reads is in Spanish**: UI text, page titles/metadata and chart labels. The top-level route segments are in English by the author's choice: `/notes` (folder `src/app/notes`), `/simulators` (folder `src/app/simulators`), `/labs` (folder `src/app/labs`) and `/exams` (folder `src/app/exams`). Everything below them keeps Spanish slugs (`/simulators/transformador-monofasico`, `/notes/conexion-scott`, `/labs/maquinas-de-continua`), and the labels shown in the menu and the titles stay «Apuntes», «Simuladores», «Labs» and «Exámenes».
 - Physical symbols keep the course notation (`re`, `xe`, `P0`, `Pcc`, `ucc`, `uRcc`, `uXcc`, `Gp`, `Bm`) and are explained in the file header comment.
 
 ## Architecture
@@ -34,6 +34,7 @@ Prettier uses `prettier-plugin-tailwindcss` with `tailwindStylesheet` pointing t
 - `src/lib/*.ts`: pure math, no React, no DOM. Every function that encodes a formula from the course notes has a test using data from a real exam (see `docs/sources/discord/examenes`).
 - `src/components/simulators/*`: one client component per simulator; the page under `src/app/simulators/<slug>/page.tsx` is a thin server shell.
 - `src/components/diagrams/*`: figures for the study notes. Circuits and schemes are static SVG; curves and phasors are computed with `src/lib/*` (the same code as the simulators) and are examples, never exam data, so their captions say so. A diagram that takes function props (`xFmt`, `yFmt`) must be a client module (`"use client"`) when it is used from a server page.
+- `src/content/exam-theory/<topic>.ts`: the theory points asked in exams (`DefenseQuestion[]`, one file per topic of `lib/catalog`), shown by `/exams/<topic>`. Questions are re-written as text, never copied from the exam, and never carry names or file numbers of students.
 - `src/components/Tex.tsx`: KaTeX. Inline math goes between `$...$` inside strings passed to `Rich`, `NumField`, `Slider` and `Stat`. Inside KaTeX, write decimal commas as `{,}` (see `texNum`).
 - SVG text cannot render KaTeX: use Unicode subscripts there (`U₂`, `rₑ`).
 - Colors are CSS tokens in `globals.css` (`--accent`, `--border`, …) with dark mode; do not hard-code colors.

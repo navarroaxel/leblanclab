@@ -13,6 +13,11 @@ const SECTIONS = [
     desc: "Cambiá los datos y mirá cómo responden los parámetros, las curvas y los fasoriales.",
   },
   {
+    href: "/exams",
+    title: "Exámenes",
+    desc: "Los puntos teóricos de parciales y finales por tema, con respuesta y razonamiento.",
+  },
+  {
     href: "/labs",
     title: "Labs",
     desc: `Los ${LABS.length} trabajos prácticos: qué se ensaya, qué va en el informe y las preguntas de la defensa.`,
@@ -29,7 +34,7 @@ export default function Home() {
         corriente continua.
       </p>
 
-      <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SECTIONS.map((s) => (
           <li key={s.href}>
             <Link

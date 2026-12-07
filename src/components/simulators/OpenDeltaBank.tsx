@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Card, NumField, Pill, Stat } from "@/components/ui";
 import { Rich } from "@/components/Tex";
+import { OpenDeltaScheme } from "@/components/diagrams/VVDiagrams";
 import { deg, fmt } from "@/lib/format";
 import {
   closedDeltaCapacity,
@@ -44,7 +45,7 @@ export function OpenDeltaBank() {
           Carga máxima de dos unidades
         </Pill>
       </div>
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text="Dos monofásicos conectados en $\mathrm{V}$ alimentan una carga trifásica equilibrada. Cada arrollamiento lleva la corriente de línea completa: $S_u=S/\sqrt{3}$. Datos por defecto: final 2021-03-10 (300 kVA, $\cos\varphi=1$, 0,4 kV)." />
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -142,11 +143,13 @@ export function OpenDeltaBank() {
                 />
               </div>
               <table className="w-full text-sm">
-                <thead className="text-muted text-left">
+                <thead className="text-left text-muted">
                   <tr>
                     <th className="font-normal">Unidad</th>
                     <th className="font-normal">ángulo</th>
-                    <th className="font-normal">$\cos\varphi_u$</th>
+                    <th className="font-normal">
+                      <Rich text="$\cos\varphi_u$" />
+                    </th>
                     <th className="font-normal">P [kW]</th>
                     <th className="font-normal">Q [kvar]</th>
                   </tr>
@@ -169,110 +172,17 @@ export function OpenDeltaBank() {
                   })}
                 </tbody>
               </table>
-              <p className="text-muted text-xs">
+              <p className="text-xs text-muted">
                 <Rich text="Con la misma carga, una unidad trabaja con peor factor de potencia que la otra aunque $\cos\varphi=1$: por eso en V-V solo se aprovecha $\sqrt{3}/2\approx86{,}6\,\%$ de la potencia instalada." />
               </p>
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               Revisá los datos: deben ser positivos y $\cos\varphi$ entre 0 y 1.
             </p>
           )}
         </div>
       </div>
     </Card>
-  );
-}
-
-/** Sketch of the open delta: two windings between A-B and B-C, the third side missing. */
-function OpenDeltaScheme() {
-  const A: [number, number] = [150, 20];
-  const B: [number, number] = [50, 160];
-  const C: [number, number] = [250, 160];
-  return (
-    <figure>
-      <svg
-        viewBox="0 0 300 190"
-        className="w-full max-w-xs"
-        role="img"
-        aria-label="Esquema de la conexión V-V"
-      >
-        <line
-          x1={A[0]}
-          y1={A[1]}
-          x2={B[0]}
-          y2={B[1]}
-          stroke="var(--accent)"
-          strokeWidth="3"
-        />
-        <line
-          x1={B[0]}
-          y1={B[1]}
-          x2={C[0]}
-          y2={C[1]}
-          stroke="var(--accent-3)"
-          strokeWidth="3"
-        />
-        <line
-          x1={C[0]}
-          y1={C[1]}
-          x2={A[0]}
-          y2={A[1]}
-          stroke="var(--muted)"
-          strokeDasharray="5 4"
-        />
-        {[
-          ["A", A, 0, -8],
-          ["B", B, -12, 14],
-          ["C", C, 12, 14],
-        ].map(([n, p, dx, dy]) => (
-          <g key={n as string}>
-            <circle
-              cx={(p as number[])[0]}
-              cy={(p as number[])[1]}
-              r="4"
-              fill="var(--foreground)"
-            />
-            <text
-              x={(p as number[])[0] + (dx as number)}
-              y={(p as number[])[1] + (dy as number)}
-              textAnchor="middle"
-              fontSize="13"
-              fill="var(--foreground)"
-            >
-              {n as string}
-            </text>
-          </g>
-        ))}
-        <text x="78" y="82" fontSize="12" fill="var(--accent)" textAnchor="end">
-          T₁
-        </text>
-        <text x="222" y="82" fontSize="12" fill="var(--accent-3)">
-          T₂
-        </text>
-        <text
-          x="150"
-          y="105"
-          fontSize="11"
-          fill="var(--muted)"
-          textAnchor="middle"
-        >
-          sin trafo
-        </text>
-        <text
-          x="150"
-          y="119"
-          fontSize="11"
-          fill="var(--muted)"
-          textAnchor="middle"
-        >
-          U_CA = −(U_AB + U_BC)
-        </text>
-      </svg>
-      <figcaption className="text-muted text-xs">
-        La tercera tensión de línea se obtiene igual, como suma de las otras
-        dos.
-      </figcaption>
-    </figure>
   );
 }

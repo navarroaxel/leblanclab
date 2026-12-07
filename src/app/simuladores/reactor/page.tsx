@@ -13,7 +13,7 @@ export default function Page() {
       <h1 className="text-2xl font-semibold tracking-tight">
         Reactor con entrehierro
       </h1>
-      <p className="text-muted mt-2 mb-6 max-w-2xl">
+      <p className="mt-2 mb-6 max-w-2xl text-muted">
         Cargá las dimensiones del núcleo, la permeabilidad y la inducción
         máxima. Se obtienen la corriente de vacío con sus dos componentes, la
         fem inducida y los parámetros del circuito equivalente.

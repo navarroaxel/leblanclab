@@ -7,6 +7,7 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import { OpenDeltaScheme, VVPhasors } from "@/components/diagrams/VVDiagrams";
 
 export const metadata: Metadata = {
   title: "Conexión V-V",
@@ -27,6 +28,7 @@ export default function Page() {
           n="1"
         />
         <P>{String.raw`El resultado son tres tensiones de línea equilibradas, de módulo $U$ y desfasadas $120^\circ$, aunque haya solo dos devanados. Es una solución habitual cuando la carga es provisoria o cuando falla una unidad de un banco en triángulo.`}</P>
+        <OpenDeltaScheme />
       </NoteSection>
 
       <NoteSection title="2 · Potencia de cada transformador">
@@ -43,6 +45,7 @@ export default function Page() {
           tex="P=S_u\left[\cos(\varphi+30^\circ)+\cos(\varphi-30^\circ)\right]=S\cos\varphi"
           n="3"
         />
+        <VVPhasors />
       </NoteSection>
 
       <NoteSection title="3 · Carga máxima y ampliación">

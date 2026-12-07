@@ -199,10 +199,10 @@ export function ThreePhaseBank() {
           </Pill>
         ))}
       </div>
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text={PRESETS[presetId].source} />
       </p>
-      <p className="text-muted mb-4 text-xs">
+      <p className="mb-4 text-xs text-muted">
         <Rich text="Modelo ideal: sin corriente de vacío ni impedancia. Cada columna cumple $N_1 I_1=N_2 I_2$ y la corriente homopolar solo circula si hay un triángulo. Corrientes de carga salientes de los bornes de BT." />
       </p>
 
@@ -216,7 +216,7 @@ export function ThreePhaseBank() {
                 name={groupId}
                 value={cfg.group}
                 onChange={(e) => set("group", e.target.value)}
-                className="border-border bg-background rounded-md border px-2 py-1.5 font-mono"
+                className="rounded-md border border-border bg-background px-2 py-1.5 font-mono"
               >
                 {GROUPS.map((g) => (
                   <option key={g.name} value={g.name}>
@@ -411,13 +411,21 @@ export function ThreePhaseBank() {
             <>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="text-muted text-left">
+                  <thead className="text-left text-muted">
                     <tr>
                       <th className="font-normal">fase</th>
-                      <th className="font-normal">$I$ línea BT</th>
-                      <th className="font-normal">$I$ bobinado BT</th>
-                      <th className="font-normal">$I$ bobinado AT</th>
-                      <th className="font-normal">$I$ línea AT</th>
+                      <th className="font-normal">
+                        <Rich text="$I$ línea BT" />
+                      </th>
+                      <th className="font-normal">
+                        <Rich text="$I$ bobinado BT" />
+                      </th>
+                      <th className="font-normal">
+                        <Rich text="$I$ bobinado AT" />
+                      </th>
+                      <th className="font-normal">
+                        <Rich text="$I$ línea AT" />
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="font-mono tabular-nums">
@@ -426,25 +434,25 @@ export function ThreePhaseBank() {
                         <td>{PH[k]}</td>
                         <td>
                           {fmt(cabs(r.lvLine[k]!), 2)} A
-                          <div className="text-muted text-xs">
+                          <div className="text-xs text-muted">
                             {deg(carg(r.lvLine[k]!))}
                           </div>
                         </td>
                         <td>
                           {fmt(cabs(r.lvWinding[k]!), 2)} A
-                          <div className="text-muted text-xs">
+                          <div className="text-xs text-muted">
                             {fmt(lvLoad[k]! * 100, 0)} %
                           </div>
                         </td>
                         <td>
                           {fmt(cabs(r.hvWinding[k]!), 2)} A
-                          <div className="text-muted text-xs">
+                          <div className="text-xs text-muted">
                             {fmt(hvLoad[k]! * 100, 0)} %
                           </div>
                         </td>
                         <td>
                           {fmt(cabs(r.hvLine[k]!), 2)} A
-                          <div className="text-muted text-xs">
+                          <div className="text-xs text-muted">
                             {deg(carg(r.hvLine[k]!))}
                           </div>
                         </td>
@@ -453,7 +461,7 @@ export function ThreePhaseBank() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-muted text-xs">
+              <p className="text-xs text-muted">
                 Los porcentajes son la corriente del bobinado sobre su corriente
                 nominal de fase. Ángulos respecto de la tensión de la fase U de
                 AT.
@@ -472,13 +480,13 @@ export function ThreePhaseBank() {
                   {fmt(worst * 100, 0)} % de la corriente nominal de fase.
                 </p>
               ) : (
-                <p className="text-muted text-sm">
+                <p className="text-sm text-muted">
                   Ningún bobinado supera su corriente nominal.
                 </p>
               )}
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               Revisá los datos: deben ser positivos y $\cos\varphi$ entre 0 y 1.
             </p>
           )}

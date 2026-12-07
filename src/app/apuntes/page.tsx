@@ -82,6 +82,42 @@ const NOTES = [
     desc: "Fem, fmm, corrientes, tensiones y potencias; ventajas y desventajas.",
     phase: "Fase 3b",
   },
+  {
+    href: "/apuntes/transformador-trifasico/banco-estrella-triangulo",
+    title: "Banco estrella – triángulo en vacío",
+    desc: "Tercera armónica, flujo y tensiones con el triángulo abierto y cerrado.",
+    phase: "Fase 3b",
+  },
+  {
+    href: "/apuntes/maquinas-de-continua/motor-serie-estabilidad",
+    title: "Motor serie y estabilidad",
+    desc: "Característica mecánica, embalamiento y condición de estabilidad con la carga.",
+    phase: "Fase 3",
+  },
+  {
+    href: "/apuntes/maquinas-de-continua/caracteristicas-externas",
+    title: "Características externas y reacción de armadura",
+    desc: "Generador independiente, derivación y compuesto: por qué cae la tensión.",
+    phase: "Fase 3",
+  },
+  {
+    href: "/apuntes/maquinas-de-continua/arrollamiento-inducido",
+    title: "Arrollamiento del inducido imbricado",
+    desc: "Desarrollo, escobillas, polaridad y circuito equivalente.",
+    phase: "Fase 3",
+  },
+  {
+    href: "/apuntes/conexion-scott",
+    title: "Conexión Scott",
+    desc: "Diagrama, características, tensiones y corrientes de la conexión Scott.",
+    phase: "Fase 3b",
+  },
+  {
+    href: "/apuntes/transformador-trifasico/parametros-del-circuito-equivalente",
+    title: "Parámetros del circuito equivalente trifásico",
+    desc: "Ensayos con dos vatímetros, valores relativos y absolutos, circuito referido a AT.",
+    phase: "Fase 3b",
+  },
 ];
 
 export default function Page() {
@@ -93,11 +129,11 @@ export default function Page() {
           <li key={n.href}>
             <Link
               href={n.href}
-              className="border-border bg-card hover:border-accent block rounded-xl border p-4"
+              className="block rounded-xl border border-border bg-card p-4 hover:border-accent"
             >
-              <span className="text-muted text-xs">{n.phase}</span>
+              <span className="text-xs text-muted">{n.phase}</span>
               <h2 className="font-semibold">{n.title}</h2>
-              <p className="text-muted mt-1 text-sm">{n.desc}</p>
+              <p className="mt-1 text-sm text-muted">{n.desc}</p>
             </Link>
           </li>
         ))}

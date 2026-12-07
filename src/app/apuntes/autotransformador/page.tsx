@@ -7,6 +7,7 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import { AutotransformerDiagram } from "@/components/diagrams/AutotransformerDiagram";
 
 export const metadata: Metadata = {
   title: "Autotransformador reductor",
@@ -24,6 +25,7 @@ export default function Page() {
         <P>{String.raw`Un único bobinado de $N_1$ espiras va del borne 1 al borne común 0. En la derivación, a $N_2$ espiras del común, se conecta el borne 2. La fuente $U_1$ se aplica entre 1 y 0 y la carga $U_2$ se toma entre 2 y 0. Como $N_2<N_1$ es un reductor, y la relación es:`}</P>
         <Eq tex="a=\frac{N_1}{N_2}=\frac{U_1}{U_2}>1" n="1" />
         <P>{String.raw`El bobinado queda dividido en dos partes. La parte serie, de $N_1-N_2$ espiras, está entre los bornes 1 y 2, y por ella pasa la corriente de entrada $I_1$. La parte común, de $N_2$ espiras, está entre 2 y 0, y por ella pasa la diferencia entre la corriente de salida y la de entrada, $I_c=I_2-I_1$. En el borne 2 la corriente $I_1$ que viene de la parte serie se suma a la $I_c$ de la común, y el total $I_2$ sale a la carga.`}</P>
+        <AutotransformerDiagram />
       </NoteSection>
 
       <NoteSection title="2 · Fuerzas electromotrices y tensiones">

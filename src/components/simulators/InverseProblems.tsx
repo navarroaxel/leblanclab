@@ -71,7 +71,7 @@ function FromMaxEfficiency() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-4">
-        <p className="text-muted text-sm">
+        <p className="text-sm text-muted">
           <Rich text="En el punto de $\eta_{máx}$ las pérdidas en el cobre igualan a las del hierro ($P_{Cu} = P_{Fe}$), entonces $\eta = \dfrac{c\cos\varphi}{c\cos\varphi + 2P_0}$." />
         </p>
         <div className="grid grid-cols-3 gap-3">
@@ -166,7 +166,7 @@ function FromTwoEfficiencies() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-4">
-        <p className="text-muted text-sm">
+        <p className="text-sm text-muted">
           <Rich text="Con $P_{pérd} = P_2/\eta - P_2$ en cada punto se arma un sistema lineal: $P_0 + c_1^2 P_{cc} = P_{pérd,1}$ y $P_0 + c_2^2 P_{cc} = P_{pérd,2}$." />
         </p>
         <NumField label="$S_n$" unit="kVA" value={SnkVA} onChange={setSnkVA} />

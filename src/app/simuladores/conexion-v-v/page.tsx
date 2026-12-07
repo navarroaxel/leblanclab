@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="text-2xl font-semibold tracking-tight">Conexión V-V</h1>
-      <p className="text-muted mt-2 mb-6 max-w-2xl">
+      <p className="mt-2 mb-6 max-w-2xl text-muted">
         Dos transformadores monofásicos para alimentar una carga trifásica
         equilibrada: qué potencia necesita cada uno, cuánta carga soporta el
         conjunto y qué pasa al agregar un tercero.

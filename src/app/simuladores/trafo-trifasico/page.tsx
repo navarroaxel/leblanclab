@@ -13,7 +13,7 @@ export default function Page() {
       <h1 className="text-2xl font-semibold tracking-tight">
         Transformador trifásico
       </h1>
-      <p className="text-muted mt-2 mb-6 max-w-2xl">
+      <p className="mt-2 mb-6 max-w-2xl text-muted">
         Elegí el grupo de conexión y una carga equilibrada, entre dos fases o
         entre fase y neutro. Se obtienen el índice horario, las corrientes de
         fase y de línea en AT y BT, y cuáles bobinados quedan sobrecargados.

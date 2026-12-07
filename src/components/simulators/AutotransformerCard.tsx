@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Card, NumField, Pill, Stat } from "@/components/ui";
 import { Rich } from "@/components/Tex";
+import { AutotransformerDiagram } from "@/components/diagrams/AutotransformerDiagram";
 import { fmt, pct } from "@/lib/format";
 import {
   autoShortCircuitCurrent,
@@ -102,7 +103,7 @@ export function AutotransformerSimulator() {
           </Pill>
         ))}
       </div>
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text={PRESETS[presetId].source} />
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -147,7 +148,10 @@ export function AutotransformerSimulator() {
             </Pill>
           </div>
           {t && (
-            <AutoDiagram t={t} phases={cfg.phases} U1={cfg.U1} U2={cfg.U2} />
+            <AutotransformerDiagram
+              values={{ t, U1: cfg.U1, U2: cfg.U2 }}
+              phases={cfg.phases}
+            />
           )}
         </div>
 
@@ -199,12 +203,12 @@ export function AutotransformerSimulator() {
                   hint="de la potencia pasa por inducción"
                 />
               </div>
-              <p className="text-muted text-xs">
+              <p className="text-xs text-muted">
                 <Rich text="Los bobinados solo tienen que soportar la potencia inducida $S_{ind}$: a igual $S$, el autotransformador necesita menos hierro y cobre que un transformador de dos bobinados, y tiene menos pérdidas y menor $u_{cc}$ (mayor corriente de cortocircuito). A cambio no aísla la entrada de la salida." />
               </p>
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               <Rich text="Revisá los datos: es un reductor, así que $U_1>U_2>0$." />
             </p>
           )}
@@ -228,7 +232,7 @@ function PowerSplit({ t }: { t: AutoTransformer }) {
           className="grid grid-cols-[1fr_6.5rem] items-center gap-3"
         >
           <div>
-            <div className="text-muted text-xs">
+            <div className="text-xs text-muted">
               <Rich text={label} />
             </div>
             <div
@@ -245,197 +249,5 @@ function PowerSplit({ t }: { t: AutoTransformer }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-/** Circuit of the step-down autotransformer with its variables. */
-function AutoDiagram({
-  t,
-  phases,
-  U1,
-  U2,
-}: {
-  t: AutoTransformer;
-  phases: 1 | 3;
-  U1: number;
-  U2: number;
-}) {
-  const top = 34;
-  const bottom = 262;
-  const xc = 210;
-  const tap =
-    top + (bottom - top) * Math.min(0.85, Math.max(0.15, t.seriesTurns));
-  const left = 60;
-  const right = 360;
-  const u = (v: number) =>
-    v >= 1000 ? `${fmt(v / 1000, 2)} kV` : `${fmt(v, 0)} V`;
-  return (
-    <figure>
-      <svg
-        viewBox="0 0 420 300"
-        className="w-full max-w-md"
-        role="img"
-        aria-label="Circuito del autotransformador reductor"
-      >
-        {/* winding: series part and common part */}
-        <line
-          x1={xc}
-          y1={top}
-          x2={xc}
-          y2={tap}
-          stroke="var(--accent-2)"
-          strokeWidth="9"
-          strokeLinecap="round"
-        />
-        <line
-          x1={xc}
-          y1={tap}
-          x2={xc}
-          y2={bottom}
-          stroke="var(--accent-3)"
-          strokeWidth="9"
-          strokeLinecap="round"
-        />
-        {/* source */}
-        <polyline
-          points={`${xc},${top} ${left},${top} ${left},${bottom} ${xc},${bottom}`}
-          fill="none"
-          stroke="var(--foreground)"
-          strokeWidth="1.5"
-        />
-        <circle
-          cx={left}
-          cy={(top + bottom) / 2}
-          r="16"
-          fill="var(--background)"
-          stroke="var(--foreground)"
-          strokeWidth="1.5"
-        />
-        <text
-          x={left}
-          y={(top + bottom) / 2 + 4}
-          fontSize="12"
-          textAnchor="middle"
-          fill="var(--foreground)"
-        >
-          ~
-        </text>
-        {/* load */}
-        <polyline
-          points={`${xc},${tap} ${right},${tap} ${right},${bottom} ${xc},${bottom}`}
-          fill="none"
-          stroke="var(--foreground)"
-          strokeWidth="1.5"
-        />
-        <rect
-          x={right - 12}
-          y={(tap + bottom) / 2 - 18}
-          width="24"
-          height="36"
-          fill="var(--background)"
-          stroke="var(--foreground)"
-          strokeWidth="1.5"
-        />
-        {/* terminals */}
-        {[
-          ["1", xc, top],
-          ["2", xc, tap],
-          ["0", xc, bottom],
-        ].map(([n, x, y]) => (
-          <g key={n as string}>
-            <circle
-              cx={x as number}
-              cy={y as number}
-              r="4"
-              fill="var(--foreground)"
-            />
-            <text
-              x={(x as number) - 14}
-              y={(y as number) + 4}
-              fontSize="12"
-              textAnchor="end"
-              fill="var(--muted)"
-            >
-              {n as string}
-            </text>
-          </g>
-        ))}
-        {/* labels */}
-        <text
-          x={xc + 16}
-          y={(top + tap) / 2 + 4}
-          fontSize="12"
-          fill="var(--accent-2)"
-        >
-          N₁−N₂ (serie)
-        </text>
-        <text
-          x={xc + 16}
-          y={(tap + bottom) / 2 + 4}
-          fontSize="12"
-          fill="var(--accent-3)"
-        >
-          N₂ (común)
-        </text>
-        <text
-          x={left - 12}
-          y={(top + bottom) / 2 + 4}
-          fontSize="12"
-          textAnchor="end"
-          fill="var(--foreground)"
-        >
-          U₁ = {u(U1)}
-        </text>
-        <text
-          x={right + 16}
-          y={(tap + bottom) / 2 + 4}
-          fontSize="12"
-          textAnchor="start"
-          fill="var(--foreground)"
-        >
-          U₂ = {u(U2)}
-        </text>
-        <text
-          x={(left + xc) / 2}
-          y={top - 8}
-          fontSize="12"
-          textAnchor="middle"
-          fill="var(--accent)"
-        >
-          I₁ = {fmt(t.I1, 1)} A →
-        </text>
-        <text
-          x={(xc + right) / 2}
-          y={tap - 8}
-          fontSize="12"
-          textAnchor="middle"
-          fill="var(--accent)"
-        >
-          I₂ = {fmt(t.I2, 1)} A →
-        </text>
-        <text
-          x={xc - 12}
-          y={(tap + bottom) / 2 + 22}
-          fontSize="12"
-          textAnchor="end"
-          fill="var(--accent-3)"
-        >
-          I_c = I₂ − I₁
-        </text>
-        <text
-          x={xc - 12}
-          y={(tap + bottom) / 2 + 36}
-          fontSize="12"
-          textAnchor="end"
-          fill="var(--accent-3)"
-        >
-          = {fmt(t.Ic, 1)} A ↑
-        </text>
-      </svg>
-      <figcaption className="text-muted text-xs">
-        {phases === 1 ? "Una fase" : "Una fase del banco en estrella"}; la parte
-        serie lleva I₁ y la común lleva I₂ − I₁.
-      </figcaption>
-    </figure>
   );
 }

@@ -15,7 +15,7 @@ export default function Page() {
       <h1 className="text-2xl font-semibold tracking-tight">
         Transformador monofásico
       </h1>
-      <p className="text-muted mt-2 mb-6 max-w-2xl">
+      <p className="mt-2 mb-6 max-w-2xl text-muted">
         Cargá los datos de placa y de los ensayos: se obtienen los parámetros
         del circuito equivalente aproximado (en pu y en ohm), la regulación, el
         rendimiento y el diagrama fasorial. Convenciones del apunte de la

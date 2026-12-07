@@ -1,5 +1,7 @@
 "use client";
 
+import { r2 } from "@/lib/svg";
+
 export interface Series {
   label: string;
   color: string;
@@ -44,10 +46,34 @@ export function LineChart({
   yTicks?: number;
   marks?: Mark[];
 }) {
+  // Invalid inputs (a zero rating, a negative resistance, …) can give infinite
+  // or NaN domains and points: draw nothing instead of broken SVG attributes.
+  const finite = Number.isFinite;
+  const domainsOk =
+    [...xDomain, ...yDomain].every(finite) &&
+    xDomain[1] > xDomain[0] &&
+    yDomain[1] > yDomain[0];
+  if (!domainsOk) {
+    return (
+      <p className="text-sm text-muted">
+        No se puede graficar con estos datos.
+      </p>
+    );
+  }
+  const cleanSeries = series.map((s) => ({
+    ...s,
+    pts: s.pts.filter(([x, y]) => finite(x) && finite(y)),
+  }));
+  const cleanMarks = marks.filter((m) => finite(m.x) && finite(m.y));
+
   const sx = (x: number) =>
-    M.l + ((x - xDomain[0]) / (xDomain[1] - xDomain[0])) * (W - M.l - M.r);
+    r2(M.l + ((x - xDomain[0]) / (xDomain[1] - xDomain[0])) * (W - M.l - M.r));
   const sy = (y: number) =>
-    H - M.b - ((y - yDomain[0]) / (yDomain[1] - yDomain[0])) * (H - M.t - M.b);
+    r2(
+      H -
+        M.b -
+        ((y - yDomain[0]) / (yDomain[1] - yDomain[0])) * (H - M.t - M.b),
+    );
   const clampY = (y: number) => Math.min(yDomain[1], Math.max(yDomain[0], y));
 
   return (
@@ -116,7 +142,7 @@ export function LineChart({
         >
           {yLabel}
         </text>
-        {series.map((s) => (
+        {cleanSeries.map((s) => (
           <polyline
             key={s.label}
             fill="none"
@@ -130,8 +156,8 @@ export function LineChart({
               .join(" ")}
           />
         ))}
-        {marks.map((m) => (
-          <g key={m.label}>
+        {cleanMarks.map((m, i) => (
+          <g key={`${m.label}-${i}`}>
             <circle
               cx={sx(m.x)}
               cy={sy(clampY(m.y))}
@@ -150,8 +176,8 @@ export function LineChart({
           </g>
         ))}
       </svg>
-      <figcaption className="text-muted mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-        {series.map((s) => (
+      <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+        {cleanSeries.map((s) => (
           <span key={s.label} className="flex items-center gap-1.5">
             <svg width="18" height="6" aria-hidden>
               <line

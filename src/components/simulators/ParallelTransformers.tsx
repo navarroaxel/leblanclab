@@ -159,7 +159,7 @@ export function ParallelTransformers() {
           </Pill>
         ))}
       </div>
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text={PRESETS[presetId].source} />
       </p>
 
@@ -208,7 +208,7 @@ export function ParallelTransformers() {
                 Capacitiva (R-C)
               </Pill>
             </div>
-            <p className="text-muted mt-2 text-xs">
+            <p className="mt-2 text-xs text-muted">
               <Rich text="La carga se define a la tensión nominal secundaria de A. Los $u$ son relativos a la base de cada transformador." />
             </p>
           </div>
@@ -247,12 +247,12 @@ export function ParallelTransformers() {
                   carga máxima del conjunto la fija esa unidad.
                 </p>
               )}
-              <p className="text-muted text-xs">
+              <p className="text-xs text-muted">
                 <Rich text="Con la misma relación y la misma $u_{cc}$ en pu, las corrientes se reparten en proporción a las potencias. Con distinta relación aparece $I_c=(U_{20A}-U_{20B})/(Z_A+Z_B)$ aun sin carga." />
               </p>
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               <Rich text="Revisá los datos: potencias, relaciones y $u_{cc}$ deben ser positivas y $u_{Rcc}$ no puede superar a $u_{cc}$." />
             </p>
           )}

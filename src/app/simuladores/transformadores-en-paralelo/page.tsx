@@ -13,7 +13,7 @@ export default function Page() {
       <h1 className="text-2xl font-semibold tracking-tight">
         Transformadores en paralelo
       </h1>
-      <p className="text-muted mt-2 mb-6 max-w-2xl">
+      <p className="mt-2 mb-6 max-w-2xl text-muted">
         Dos transformadores con la misma alimentación y una carga común. Cargá
         las potencias, relaciones y tensiones de cortocircuito de cada uno y
         mirá cómo se reparte la corriente y qué ángulo toma cada una.

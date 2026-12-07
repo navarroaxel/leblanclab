@@ -57,7 +57,7 @@ export function EnergizationCard() {
 
   return (
     <Card title="Conexión en vacío: flujo y corriente de magnetización">
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text="Al conectar con tensión $\sin(\omega t+\alpha)$ y flujo remanente $\lambda_r$, el flujo es $\lambda=-\cos(\omega t+\alpha)+\cos\alpha+\lambda_r$ mientras el núcleo no sature. Si supera el codo, la corriente se dispara. Flujo en pu del valor de régimen $\hat U/\omega$." />
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -116,7 +116,7 @@ export function EnergizationCard() {
             />
             <NumField label="$R$ serie" unit="%" value={RPct} onChange={setR} />
           </div>
-          <p className="text-muted text-xs">
+          <p className="text-xs text-muted">
             <Rich text="Los parámetros de saturación (codo, $L_{sat}$) y $I_0$ son ilustrativos: no hay datos de examen para este caso. $I_0$ es la corriente de vacío eficaz en régimen, en % de $I_n$." />
           </p>
         </div>
@@ -185,7 +185,7 @@ export function EnergizationCard() {
               />
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               Revisá los datos: deben ser positivos.
             </p>
           )}

@@ -1,6 +1,7 @@
 "use client";
 
 import type { Vec } from "@/lib/transformer";
+import { r2 } from "@/lib/svg";
 
 const SIZE = 300;
 const C = SIZE / 2;
@@ -20,9 +21,20 @@ export function VectorGroupDiagram({
   voltagesLV: Vec[];
   hour: number;
 }) {
+  if (
+    [...voltagesHV, ...voltagesLV].some(
+      (v) => !Number.isFinite(v[0]) || !Number.isFinite(v[1]),
+    )
+  ) {
+    return (
+      <p className="text-sm text-muted">
+        No se puede dibujar el diagrama con estos datos.
+      </p>
+    );
+  }
   const dir = (v: Vec): Vec => {
     const m = Math.hypot(v[0], v[1]) || 1;
-    return [(v[0] / m) * R, (-v[1] / m) * R];
+    return [r2((v[0] / m) * R), r2((-v[1] / m) * R)];
   };
   const arrows = [
     ...voltagesHV.map((v, i) => ({
@@ -44,7 +56,7 @@ export function VectorGroupDiagram({
   const arc =
     hour === 0
       ? ""
-      : `M ${C + r} ${C} A ${r} ${r} 0 ${lag > Math.PI ? 1 : 0} 1 ${C + r * Math.cos(lag)} ${C + r * Math.sin(lag)}`;
+      : `M ${C + r} ${C} A ${r} ${r} 0 ${lag > Math.PI ? 1 : 0} 1 ${r2(C + r * Math.cos(lag))} ${r2(C + r * Math.sin(lag))}`;
 
   return (
     <figure>
@@ -78,7 +90,7 @@ export function VectorGroupDiagram({
                 strokeWidth="2.5"
               />
               <polygon
-                points={`${x},${y} ${h1[0]},${h1[1]} ${h2[0]},${h2[1]}`}
+                points={`${x},${y} ${r2(h1[0])},${r2(h1[1])} ${r2(h2[0])},${r2(h2[1])}`}
                 fill={a.color}
               />
               <text
@@ -96,7 +108,7 @@ export function VectorGroupDiagram({
         {arc && <path d={arc} fill="none" stroke="var(--muted)" />}
         <circle cx={C} cy={C} r="3" fill="var(--foreground)" />
       </svg>
-      <figcaption className="text-muted text-xs">
+      <figcaption className="text-xs text-muted">
         Alta tensión U, V, W y baja tensión u, v, w (tensiones de fase
         equivalentes). Hora {hour}: la BT atrasa {hour * 30}° respecto de la AT.
       </figcaption>

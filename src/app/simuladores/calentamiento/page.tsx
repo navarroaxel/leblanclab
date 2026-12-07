@@ -13,7 +13,7 @@ export default function Page() {
       <h1 className="text-2xl font-semibold tracking-tight">
         Calentamiento del transformador
       </h1>
-      <p className="text-muted mt-2 mb-6 max-w-2xl">
+      <p className="mt-2 mb-6 max-w-2xl text-muted">
         Armá un régimen de trabajo (plena carga, sobrecarga, desconexión) y mirá
         cómo evoluciona la sobreelevación de temperatura. Modelo de un solo
         cuerpo con constantes de tiempo de calentamiento y enfriamiento.

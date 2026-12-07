@@ -7,6 +7,8 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import { SelfExcitationFigure } from "@/components/diagrams/CurveFigures";
+import { CompoundGeneratorCircuit } from "@/components/diagrams/DcCircuits";
 
 export const metadata: Metadata = {
   title: "Generador compuesto y autoexcitación",
@@ -34,6 +36,10 @@ export default function Page() {
         />
         <P>{String.raw`Que el campo serie sume o reste flujo (aditivo o diferencial) no cambia estas ecuaciones de tensión. Cambia la fem que se genera para una misma corriente de excitación y, con eso, la característica externa.`}</P>
         <P>{String.raw`Ejemplo (ejercicio resuelto 4): $50\,\mathrm{kW}$, $250\,\mathrm{V}$ ($I=200\,\mathrm{A}$), $r_a=0{,}06$, $r_s=0{,}04$, $r_d=125\,\Omega$, 2 V en escobillas. En larga, $I_a=200+2=202\,\mathrm{A}$ y $E=250+202\cdot0{,}10+2=272{,}2\,\mathrm{V}$. En corta, $I_{fd}=(250+8)/125=2{,}064\,\mathrm{A}$, $I_a=202{,}064\,\mathrm{A}$ y $E=250+8+12{,}12+2=272{,}12\,\mathrm{V}$.`}</P>
+        <div className="space-y-8">
+          <CompoundGeneratorCircuit kind="long" />
+          <CompoundGeneratorCircuit kind="short" />
+        </div>
       </NoteSection>
 
       <NoteSection title="2 · Curva de vacío">
@@ -64,6 +70,7 @@ export default function Page() {
             </li>
           </ul>
         </Callout>
+        <SelfExcitationFigure />
         <TryIt href="/simuladores/maquinas-de-continua">
           Mover R y la velocidad en el simulador
         </TryIt>

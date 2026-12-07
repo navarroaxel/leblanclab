@@ -41,7 +41,7 @@ export function NoLoadCurveCard() {
 
   return (
     <Card title="Curva de vacío y autoexcitación">
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text="Curva de vacío del ejercicio resuelto 5 (1000 rpm). El generador derivación se autoexcita en el punto donde la recta $E=R\,I_f$ corta la curva; si $R$ supera la resistencia crítica, la tensión se queda en el valor remanente." />
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -95,7 +95,8 @@ export function NoLoadCurveCard() {
               dash: "5 4",
               pts: [
                 [0, 0],
-                [xMax, R * xMax],
+                // the line ends where it leaves the plot: clamping its end point would bend it
+                [Math.min(xMax, yMax / R), Math.min(R * xMax, yMax)],
               ],
             },
           ]}
@@ -124,11 +125,11 @@ function FieldSizing() {
   const If = mmf / Nf;
 
   return (
-    <div className="border-border mt-6 border-t pt-4">
+    <div className="mt-6 border-t border-border pt-4">
       <h3 className="mb-1 text-sm font-semibold">
         ¿Qué excitación necesita un motor?
       </h3>
-      <p className="text-muted mb-3 text-sm">
+      <p className="mb-3 text-sm text-muted">
         <Rich text="Con el par electromagnético y la corriente de armadura se obtiene $K\Phi=T_e/I_a$, luego $E=K\Phi\,\Omega$, y de la curva la fmm que da esa fem. Derivación: $R=U/I_f$. Serie: $N_s=\text{fmm}/I_a$." />
       </p>
       <div className="grid gap-6 lg:grid-cols-2">

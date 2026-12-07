@@ -14,7 +14,7 @@ export function Card({
 }) {
   return (
     <section
-      className={`border-border bg-card rounded-xl border p-4 sm:p-5 ${className}`}
+      className={`rounded-xl border border-border bg-card p-4 sm:p-5 ${className}`}
     >
       {title && <h2 className="mb-3 text-base font-semibold">{title}</h2>}
       {children}
@@ -59,9 +59,9 @@ export function NumField({
             const v = e.target.valueAsNumber;
             if (Number.isFinite(v)) onChange(v);
           }}
-          className="border-border bg-background focus:border-accent w-full min-w-0 rounded-md border px-2 py-1.5 font-mono tabular-nums outline-none"
+          className="w-full min-w-0 rounded-md border border-border bg-background px-2 py-1.5 font-mono tabular-nums outline-none focus:border-accent"
         />
-        {unit && <span className="text-muted w-8 shrink-0">{unit}</span>}
+        {unit && <span className="w-8 shrink-0 text-muted">{unit}</span>}
       </span>
     </label>
   );
@@ -118,13 +118,13 @@ export function Stat({
   hint?: string;
 }) {
   return (
-    <div className="border-border rounded-lg border px-3 py-2">
-      <div className="text-muted text-xs">
+    <div className="rounded-lg border border-border px-3 py-2">
+      <div className="text-xs text-muted">
         <Rich text={label} />
       </div>
       <div className="font-mono text-lg tabular-nums">{value}</div>
       {hint && (
-        <div className="text-muted text-xs">
+        <div className="text-xs text-muted">
           <Rich text={hint} />
         </div>
       )}

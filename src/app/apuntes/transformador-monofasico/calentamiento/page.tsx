@@ -7,6 +7,7 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import { HeatingFigure } from "@/components/diagrams/CurveFigures";
 
 export const metadata: Metadata = {
   title: "Calentamiento del transformador",
@@ -61,6 +62,7 @@ export default function Page() {
         </ul>
         <Eq tex="\theta_{max}=\frac{\theta_1}{1-e^{-t_1/\tau}}" n="4" />
         <P>{String.raw`Para el enfriamiento se desconecta en régimen y se mide la caída. Sigue $\theta(t)=\theta_0\,e^{-t/\tau_2}$ y se determina $\tau_2$ igual que antes. Es habitual que $\tau_2$ sea mayor que la de calentamiento $\tau_1$, porque con la máquina parada falta la circulación forzada del refrigerante.`}</P>
+        <HeatingFigure />
       </NoteSection>
 
       <NoteSection title="4 · Régimen de carga variable">

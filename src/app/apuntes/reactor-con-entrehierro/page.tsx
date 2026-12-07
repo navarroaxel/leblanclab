@@ -7,6 +7,11 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import {
+  ReactorCircuit,
+  ReactorCoreSketch,
+  ReactorPhasors,
+} from "@/components/diagrams/ReactorFigures";
 
 export const metadata: Metadata = {
   title: "Reactor con entrehierro",
@@ -24,6 +29,7 @@ export default function Page() {
         <P>{String.raw`Con tensión sinusoidal aplicada, el flujo también lo es: $\phi=\Phi_{max}\sin\omega t$. Por la ley de Faraday la fem inducida en la bobina de $N$ espiras tiene valor eficaz:`}</P>
         <Eq tex="E=4{,}44\,f\,N\,S_{Fe}\,B_{max}" n="1" />
         <P>{String.raw`El 4,44 es $4\,k_f$ con el factor de forma $k_f=1{,}11$ de la sinusoide. Si se desprecia la resistencia del bobinado, $E\approx U$: una tensión fija y una frecuencia fija imponen un $B_{max}$ fijo, sea cual sea el entrehierro.`}</P>
+        <ReactorCoreSketch />
       </NoteSection>
 
       <NoteSection title="2 · Corriente magnetizante">
@@ -50,6 +56,10 @@ export default function Page() {
           n="5"
         />
         <P>{String.raw`$I_m$ atrasa $90^\circ$ respecto de $E$ e $I_p$ está en fase con $E$. Si el enunciado da $P_{Fe}$ como fracción $\alpha$ de $Q_m$, entonces $P_{Fe}=\alpha\,E\,I_m$ y $I_p=\alpha\,I_m$.`}</P>
+        <div className="grid gap-6 md:grid-cols-2">
+          <ReactorCircuit />
+          <ReactorPhasors />
+        </div>
       </NoteSection>
 
       <NoteSection title="4 · Ejemplo: parcial 23/12/2025, tema A">

@@ -1,6 +1,7 @@
 "use client";
 
 import type { Vec } from "@/lib/transformer";
+import { r2 } from "@/lib/svg";
 
 const W = 520;
 const H = 300;
@@ -19,6 +20,15 @@ interface Arrow {
  * I2 = IA + IB closes the parallelogram (dashed). U2 is drawn without scale.
  */
 export function CurrentPhasors({ IA, IB, I2 }: { IA: Vec; IB: Vec; I2: Vec }) {
+  if (
+    [IA, IB, I2].some((v) => !Number.isFinite(v[0]) || !Number.isFinite(v[1]))
+  ) {
+    return (
+      <p className="text-sm text-muted">
+        No se puede dibujar el diagrama con estos datos.
+      </p>
+    );
+  }
   const O: Vec = [0, 0];
   const maxLen = Math.max(...[IA, IB, I2].map((v) => Math.hypot(v[0], v[1])));
   const arrows: Arrow[] = [
@@ -43,8 +53,8 @@ export function CurrentPhasors({ IA, IB, I2 }: { IA: Vec; IB: Vec; I2: Vec }) {
     (W - 2 * PAD) / (maxX - minX || 1),
     (H - 2 * PAD) / (maxY - minY || 1),
   );
-  const tx = (x: number) => PAD + (x - minX) * scale;
-  const ty = (y: number) => H - PAD - (y - minY) * scale;
+  const tx = (x: number) => r2(PAD + (x - minX) * scale);
+  const ty = (y: number) => r2(H - PAD - (y - minY) * scale);
 
   return (
     <figure>
@@ -92,7 +102,7 @@ export function CurrentPhasors({ IA, IB, I2 }: { IA: Vec; IB: Vec; I2: Vec }) {
                 strokeDasharray={a.dash}
               />
               <polygon
-                points={`${x2},${y2} ${h1[0]},${h1[1]} ${h2[0]},${h2[1]}`}
+                points={`${x2},${y2} ${r2(h1[0])},${r2(h1[1])} ${r2(h2[0])},${r2(h2[1])}`}
                 fill={a.color}
               />
               <text
@@ -108,7 +118,7 @@ export function CurrentPhasors({ IA, IB, I2 }: { IA: Vec; IB: Vec; I2: Vec }) {
         })}
         <circle cx={tx(0)} cy={ty(0)} r="3" fill="var(--foreground)" />
       </svg>
-      <figcaption className="text-muted text-xs">
+      <figcaption className="text-xs text-muted">
         U₂ tomada como referencia; corrientes a escala entre sí.
       </figcaption>
     </figure>

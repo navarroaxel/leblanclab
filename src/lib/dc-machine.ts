@@ -242,3 +242,67 @@ export function criticalResistance(curve: readonly CurvePoint[]) {
   if (!a || !b) return NaN;
   return (b[1] - a[1]) / (b[0] - a[0]);
 }
+
+export interface ReducedVoltageInput {
+  /** initial terminal voltage and the new one [V] */
+  U: number;
+  newU: number;
+  ra: number;
+  /** initial armature current [A] and speed [rpm] */
+  Ia: number;
+  speedRpm: number;
+  brushDrop?: number;
+  /** what stays constant when the voltage changes (the field current always does) */
+  keep: "power" | "torque";
+}
+
+export interface ReducedVoltagePoint {
+  /** false when the motor cannot deliver the power at that voltage (no real root) */
+  feasible: boolean;
+  Ia: number;
+  E: number;
+  speedRpm: number;
+  /** neglecting ra: Ia' = Ia·U/U', n' = n·U'/U (power) or n' = n·U'/U (torque) */
+  approx: { Ia: number; speedRpm: number };
+}
+
+/**
+ * Shunt motor with the voltage changed and the field current constant (Φ
+ * constant, E ∝ n). Constant power Pem = E·Ia solves
+ *   ra·Ia'² − (U' − ΔUb)·Ia' + Pem = 0   (smaller root);
+ * constant torque keeps Ia (T = KΦ·Ia). The speed follows E'/E.
+ */
+export function reducedVoltagePoint(
+  i: ReducedVoltageInput,
+): ReducedVoltagePoint {
+  const { U, newU, ra, Ia, speedRpm, brushDrop = 0, keep } = i;
+  const E = U - Ia * ra - brushDrop;
+  const Pem = E * Ia;
+  const V = newU - brushDrop;
+  let Ia2: number;
+  let feasible = true;
+  if (keep === "torque") {
+    Ia2 = Ia;
+  } else if (ra === 0) {
+    Ia2 = Pem / V;
+  } else {
+    const disc = V * V - 4 * ra * Pem;
+    if (disc < 0) {
+      feasible = false;
+      Ia2 = NaN;
+    } else {
+      Ia2 = (V - Math.sqrt(disc)) / (2 * ra);
+    }
+  }
+  const E2 = newU - Ia2 * ra - brushDrop;
+  return {
+    feasible,
+    Ia: Ia2,
+    E: E2,
+    speedRpm: (speedRpm * E2) / E,
+    approx: {
+      Ia: keep === "torque" ? Ia : (Ia * U) / newU,
+      speedRpm: (speedRpm * newU) / U,
+    },
+  };
+}

@@ -7,6 +7,10 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import {
+  InrushFigure,
+  ShortCircuitFigure,
+} from "@/components/diagrams/CurveFigures";
 
 export const metadata: Metadata = {
   title: "Transitorios: cortocircuito y conexión en vacío",
@@ -47,6 +51,7 @@ export default function Page() {
         />
         <P>{String.raw`Como las fuerzas electrodinámicas sobre los arrollamientos son proporcionales a $i^2$, es el pico, y no el valor eficaz, el que fija el esfuerzo mecánico.`}</P>
         <P>{String.raw`Ejemplo: 500 kVA con $u_{cc}=8\,\%$, $u_{Rcc}=2{,}5\,\%$. $I_{cc}=12{,}5\,I_n$, $\varphi_{cc}=71{,}8^\circ$ y $\tau=9{,}66\,\mathrm{ms}$. Si el cortocircuito ocurre con $\alpha=\varphi_{cc}$, el pico es $\sqrt{2}\cdot12{,}5=17{,}7\,I_n$. Con $\alpha=\varphi_{cc}-90^\circ$ el primer pico llega a $24{,}1\,I_n$, a los $9{,}6\,\mathrm{ms}$, con $\kappa=1{,}36$.`}</P>
+        <ShortCircuitFigure />
         <TryIt href="/simuladores/transitorios">
           Mover el ángulo de cierre en el simulador
         </TryIt>
@@ -71,6 +76,7 @@ export default function Page() {
         <P>{String.raw`El núcleo trabaja cerca del codo de saturación en régimen. Con el flujo duplicado entra en saturación profunda, donde la inductancia cae a un valor parecido al del aire. La corriente de magnetización se obtiene entrando con el flujo a la curva $\lambda(i)$: casi cero mientras $\lambda<\lambda_{codo}$ y muy grande cuando lo supera. Resultan pulsos de corriente en un solo sentido, una vez por ciclo, cada vez que el flujo pasa el codo.`}</P>
         <P>{String.raw`Por eso la corriente de conexión (inrush) puede llegar a varias veces la nominal y a cientos de veces la corriente de vacío de régimen, aunque dure poco. Decae a medida que $R\,i$ va reduciendo la componente continua del flujo.`}</P>
         <P>{String.raw`Ejemplo ilustrativo del simulador: $I_0=2\,\%$, codo en $1{,}2$ pu, $L_{sat}=0{,}3$ pu, $R=1\,\%$. Conectando con $\alpha=0$ y $\lambda_r=0{,}8$ el flujo sin saturar llegaría a $2{,}8$ pu; con saturación llega a $2{,}75$ pu y la corriente a $5{,}2\,I_n$, unas 184 veces la de régimen.`}</P>
+        <InrushFigure />
       </NoteSection>
     </NotePage>
   );

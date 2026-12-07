@@ -14,7 +14,7 @@ export default function Page() {
       <h1 className="text-2xl font-semibold tracking-tight">
         Transitorios del transformador
       </h1>
-      <p className="text-muted mt-2 mb-6 max-w-2xl">
+      <p className="mt-2 mb-6 max-w-2xl text-muted">
         Los dos teóricos que se repiten en los parciales: la corriente de
         cortocircuito y la corriente de magnetización al conectar en vacío, con
         el ángulo de cierre en la condición más favorable y la más desfavorable.

@@ -45,3 +45,14 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/* Data tables: keep columns apart and the rows readable. */
+table th,
+table td {
+  padding: 0.2rem 0.9rem 0.2rem 0;
+  vertical-align: top;
+}
+table th:last-child,
+table td:last-child {
+  padding-right: 0;
+}

@@ -33,7 +33,7 @@ export function CompoundGeneratorCard() {
 
   return (
     <Card title="Generador de excitación compuesta">
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text="Dada la tensión en bornes y la carga, se obtiene la fem inducida. Datos por defecto: ejercicio resuelto 4 (50 kW, 250 V), con 2 V de caída total en escobillas." />
       </p>
       <div className="mb-4 flex gap-2">
@@ -75,7 +75,7 @@ export function CompoundGeneratorCard() {
                 />
                 <Stat label="$I_{fs}$ (serie)" value={`${fmt(g.Ifs, 2)} A`} />
               </div>
-              <p className="text-muted text-xs">
+              <p className="text-xs text-muted">
                 <Rich
                   text={
                     kind === "long"
@@ -86,7 +86,7 @@ export function CompoundGeneratorCard() {
               </p>
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               Revisá los datos: deben ser positivos.
             </p>
           )}

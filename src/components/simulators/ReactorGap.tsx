@@ -95,7 +95,7 @@ export function ReactorGap() {
           Datos del parcial 2025-12-23 tema A
         </Pill>
       </div>
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text="Hierro lineal ($\mu_r$ constante), sin dispersión en el entrehierro y corriente magnetizante sinusoidal, como pide el enunciado. $E = 4{,}44\,f\,N\,S\,B_{max}$ y $N\,I_{max}=H_{Fe}\,l_{Fe}+H_g\,l_g$." />
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -151,7 +151,7 @@ export function ReactorGap() {
                 active={form.lossMode === "fraction"}
                 onClick={() => set("lossMode", "fraction")}
               >
-                % de $Q_m$
+                <Rich text="% de $Q_m$" />
               </Pill>
               <Pill
                 active={form.lossMode === "watts"}
@@ -242,12 +242,12 @@ export function ReactorGap() {
                   },
                 ]}
               />
-              <p className="text-muted text-xs">
+              <p className="text-xs text-muted">
                 <Rich text="Con entrehierro, casi toda la fmm se gasta en el aire: $I_m$ crece casi linealmente con $l_g$ y la inductancia depende poco de la saturación del hierro." />
               </p>
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               Revisá los datos: todos los valores deben ser positivos.
             </p>
           )}

@@ -7,6 +7,8 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import { ParallelCircuitDiagram } from "@/components/diagrams/ParallelCircuit";
+import { ParallelPhasors } from "@/components/diagrams/ParallelPhasors";
 
 export const metadata: Metadata = {
   title: "Transformadores en paralelo",
@@ -50,6 +52,8 @@ export default function Page() {
           n="2"
         />
         <P>{String.raw`El primer término de cada una es el reparto de la carga y el segundo es la corriente circulante, que no depende de la carga.`}</P>
+        <P>{String.raw`Circuito equivalente referido al secundario, con cada unidad como su tensión en vacío en serie con su impedancia:`}</P>
+        <ParallelCircuitDiagram />
       </NoteSection>
 
       <NoteSection title="3 · Misma relación: reparto de la carga">
@@ -82,6 +86,7 @@ export default function Page() {
             <P>{String.raw`Los dos caminos terminan en el mismo punto, $\underline{U}_{20}=\underline{U}_1/a$, que es igual para las dos unidades porque $a_A=a_B$. Los triángulos de caídas se dibujan sin escala.`}</P>
           </li>
         </ol>
+        <ParallelPhasors kind="sameRatio" />
       </NoteSection>
 
       <NoteSection title="5 · Distinta relación (parcial 23/12/2025, carga R-L)">
@@ -99,6 +104,7 @@ export default function Page() {
         <Callout title="El efecto es grande">
           <P>{String.raw`Dos unidades de 100 kVA con la misma impedancia $Z=0{,}08\,\Omega$ (5 % en la base de la de 400 V) y relaciones 10000/416,7 V y 10000/400 V, una diferencia del 4 %. La corriente circulante en vacío es $16{,}67/0{,}16=104\,\mathrm{A}$, cerca del 42 % de la nominal, y solo por estar conectadas.`}</P>
         </Callout>
+        <ParallelPhasors kind="differentRatio" />
         <TryIt href="/simuladores/transformadores-en-paralelo">
           Probar los dos casos en el simulador
         </TryIt>

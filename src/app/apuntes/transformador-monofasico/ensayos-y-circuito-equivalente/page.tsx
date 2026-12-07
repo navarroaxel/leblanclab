@@ -7,6 +7,7 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import { EquivalentCircuitDiagram } from "@/components/diagrams/EquivalentCircuit";
 
 export const metadata: Metadata = {
   title: "Ensayos y circuito equivalente",
@@ -41,6 +42,8 @@ export default function Page() {
           tex="P_0'=P_0\left(\frac{U_n}{U_0}\right)^{2}\qquad I_0'=I_0\,\frac{U_n}{U_0}"
           n="3"
         />
+        <P>{String.raw`En el circuito equivalente, con el secundario abierto la corriente del secundario es cero y solo circula $I_0$ por la rama de magnetización, que es lo que mide este ensayo:`}</P>
+        <EquivalentCircuitDiagram output="open" />
       </NoteSection>
 
       <NoteSection title="3 · Ensayo de cortocircuito">
@@ -58,6 +61,8 @@ export default function Page() {
           tex="P_{cc}'=P_{cc}\left(\frac{I_n}{I_{cc}}\right)^{2}\qquad U_{cc}'=U_{cc}\,\frac{I_n}{I_{cc}}"
           n="6"
         />
+        <P>{String.raw`Con el secundario en cortocircuito la tensión es casi nula y la corriente de magnetización es despreciable: queda solo la impedancia serie, que es lo que mide este ensayo:`}</P>
+        <EquivalentCircuitDiagram output="short" />
       </NoteSection>
 
       <NoteSection title="4 · Circuito equivalente aproximado">
@@ -68,6 +73,8 @@ export default function Page() {
           tex="R_e=r_e\,Z_b\qquad X_e=x_e\,Z_b\qquad R_p=\frac{Z_b}{G_p}\qquad X_m=\frac{Z_b}{B_m}"
           n="8"
         />
+        <P>{String.raw`El circuito completo se dibuja así: la rama de magnetización ($G_p$ en paralelo con $jB_m$) en los bornes de entrada, y a continuación la impedancia serie $r_e+jx_e$.`}</P>
+        <EquivalentCircuitDiagram output="load" />
       </NoteSection>
 
       <NoteSection title="5 · Ejemplo: 500 kVA, 10000/1000 V">

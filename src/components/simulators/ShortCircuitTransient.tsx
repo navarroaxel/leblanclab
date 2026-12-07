@@ -47,7 +47,7 @@ export function ShortCircuitCard() {
 
   return (
     <Card title="Cortocircuito brusco del transformador">
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text="Circuito serie $r_e+jx_e$ alimentado con $\sqrt{2}\,U\sin(\omega t+\alpha)$. La corriente es la suma de una componente permanente sinusoidal y otra aperiódica que decae con $\tau=x_e/(\omega\,r_e)$. Datos por defecto: el trafo de 500 kVA de la Fase 1." />
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -93,7 +93,7 @@ export function ShortCircuitCard() {
               </div>
             </>
           )}
-          <p className="text-muted text-xs">
+          <p className="text-xs text-muted">
             <Rich text="Con $\alpha=\varphi_{cc}$ la corriente arranca directamente en régimen permanente, sin componente aperiódica. Con $\alpha=\varphi_{cc}\mp90^\circ$ la aperiódica parte con su valor máximo $\sqrt{2}\,I_{cc}$ y el primer pico se acerca al doble." />
           </p>
         </div>
@@ -166,7 +166,7 @@ export function ShortCircuitCard() {
               />
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               <Rich text="Revisá los datos: $u_{Rcc}$ debe ser positiva y menor que $u_{cc}$." />
             </p>
           )}

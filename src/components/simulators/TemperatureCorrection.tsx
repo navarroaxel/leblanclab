@@ -34,7 +34,7 @@ export function TemperatureCorrection() {
         <Pill active={mode === "losses"} onClick={() => setMode("losses")}>
           <Rich text="Pérdidas $P_{cc}$ → $P_{cc\,75}$" />
         </Pill>
-        <span className="text-muted ml-auto text-sm">Arrollamientos de</span>
+        <span className="ml-auto text-sm text-muted">Arrollamientos de</span>
         <Pill
           active={conductor === "copper"}
           onClick={() => setConductor("copper")}
@@ -71,7 +71,7 @@ function ResistanceCorrection({ K, tRef, onTRef }: Props) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-4">
-        <p className="text-muted text-sm">
+        <p className="text-sm text-muted">
           <Rich text="La resistencia de un conductor crece linealmente con la temperatura: $R_t = R_0(1+\alpha_0 t)$ con $\alpha_0 \approx 1/K$. Dividiendo las expresiones a $75\,°C$ y a $t$ queda $R_{75} = \dfrac{K + 75}{K + t}\,R_t$." />
         </p>
         <div className="grid grid-cols-3 gap-3">
@@ -138,7 +138,7 @@ function LossesCorrection({ K, tRef, onTRef }: Props) {
 
   return (
     <div className="space-y-6">
-      <p className="text-muted text-sm">
+      <p className="text-sm text-muted">
         <Rich text="Las pérdidas de cortocircuito son Joule más adicionales. Las Joule se calculan con las resistencias ($P_j = r_1 I_1^2 + r_2 I_2^2$) y las adicionales por diferencia ($P_{ad} = P_{cc} - P_j$). Al subir la temperatura las Joule aumentan y las adicionales disminuyen: $P_{cc\,ref} = \dfrac{K+t_{ref}}{K+t}P_j + \dfrac{K+t}{K+t_{ref}}P_{ad}$. Datos ilustrativos; el ensayo se supone a corriente nominal y medido en el primario." />
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -198,7 +198,7 @@ function LossesCorrection({ K, tRef, onTRef }: Props) {
         </div>
         <div className="space-y-3">
           {inconsistent && (
-            <p className="border-accent-2 text-accent-2 rounded-md border p-2 text-sm">
+            <p className="rounded-md border border-accent-2 p-2 text-sm text-accent-2">
               <Rich text="Datos inconsistentes: $P_j > P_{cc}$ (las pérdidas adicionales no pueden ser negativas) o $u_{cc} < u_{Rcc}$." />
             </p>
           )}

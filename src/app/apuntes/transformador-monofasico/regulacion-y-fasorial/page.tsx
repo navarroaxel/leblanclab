@@ -7,6 +7,7 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import { TransformerPhasors } from "@/components/diagrams/TransformerPhasors";
 
 export const metadata: Metadata = {
   title: "Regulación y diagrama fasorial",
@@ -27,6 +28,28 @@ export default function Page() {
           n="1"
         />
         <P>{String.raw`Con $\underline{U}_2=1$ e $\underline{I}_2=c\,(\cos\varphi-j\sin\varphi)$ queda la suma de dos caídas: $r_e\,c$ en fase con la corriente y $j\,x_e\,c$ adelantada $90^\circ$.`}</P>
+        <P>{String.raw`Para dibujarlo, y justificar cada vector:`}</P>
+        <ol className="ml-5 list-decimal space-y-2">
+          <li>
+            <P>{String.raw`Se traza $\underline{U}_2$ horizontal, como referencia.`}</P>
+          </li>
+          <li>
+            <P>{String.raw`Se dibuja $\underline{I}_2$ con el ángulo $\varphi_2$ de la carga: atrasada si es inductiva, adelantada si es capacitiva.`}</P>
+          </li>
+          <li>
+            <P>{String.raw`Desde la punta de $\underline{U}_2$ se suma la caída resistiva $r_e\underline{I}_2$, en fase con $\underline{I}_2$.`}</P>
+          </li>
+          <li>
+            <P>{String.raw`Desde ahí se suma la caída reactiva $j\,x_e\underline{I}_2$, a $90^\circ$ adelante de $\underline{I}_2$.`}</P>
+          </li>
+          <li>
+            <P>{String.raw`El vector del origen a esa punta es $\underline{U}_{20}=\underline{U}_1$, la tensión en vacío.`}</P>
+          </li>
+        </ol>
+        <div className="space-y-6">
+          <TransformerPhasors load="inductive" />
+          <TransformerPhasors load="capacitive" />
+        </div>
       </NoteSection>
 
       <NoteSection title="2 · Regulación exacta">

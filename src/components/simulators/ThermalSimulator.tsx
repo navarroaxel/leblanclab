@@ -192,7 +192,7 @@ export function ThermalSimulator() {
           </Pill>
         ))}
       </div>
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text={PRESETS[presetId].source} />
       </p>
 
@@ -340,7 +340,7 @@ export function ThermalSimulator() {
                 onChange={(v) => set("ambient", v)}
               />
             </div>
-            <p className="text-muted mt-2 text-xs">
+            <p className="mt-2 text-xs text-muted">
               Si el enunciado da una sola constante, usá el mismo valor en
               ambas.
             </p>
@@ -351,7 +351,7 @@ export function ThermalSimulator() {
             <ul className="space-y-2">
               {segments.map((s, i) => (
                 <li key={s.id} className="flex flex-wrap items-end gap-2">
-                  <span className="text-muted w-5 pb-2 text-sm">{i + 1}</span>
+                  <span className="w-5 pb-2 text-sm text-muted">{i + 1}</span>
                   <div className="w-24">
                     <NumField
                       label="duración"
@@ -390,7 +390,7 @@ export function ThermalSimulator() {
                     onClick={() =>
                       setSegments((all) => all.filter((x) => x.id !== s.id))
                     }
-                    className="border-border text-muted hover:text-foreground mb-1 rounded-md border px-2 py-1 text-sm"
+                    className="mb-1 rounded-md border border-border px-2 py-1 text-sm text-muted hover:text-foreground"
                   >
                     ✕
                   </button>
@@ -405,7 +405,7 @@ export function ThermalSimulator() {
                   { id: nextId.current++, duration: 1, load: 1 },
                 ])
               }
-              className="border-border text-muted hover:text-foreground mt-3 rounded-md border px-3 py-1.5 text-sm"
+              className="mt-3 rounded-md border border-border px-3 py-1.5 text-sm text-muted hover:text-foreground"
             >
               + Agregar tramo
             </button>
@@ -469,7 +469,7 @@ export function ThermalSimulator() {
                 ]}
               />
               <table className="w-full text-sm">
-                <thead className="text-muted text-left">
+                <thead className="text-left text-muted">
                   <tr>
                     <th className="font-normal">Tramo</th>
                     <th className="font-normal">
@@ -503,7 +503,7 @@ export function ThermalSimulator() {
               </table>
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               Revisá los datos: las constantes de tiempo y las duraciones deben
               ser positivas y la sobreelevación a plena carga mayor que cero.
             </p>

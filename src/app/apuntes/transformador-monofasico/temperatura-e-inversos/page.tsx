@@ -7,6 +7,7 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import { TemperatureLossesFigure } from "@/components/diagrams/CurveFigures";
 
 export const metadata: Metadata = {
   title: "Temperatura y problemas inversos",
@@ -37,6 +38,7 @@ export default function Page() {
           n="3"
         />
         <P>{String.raw`La reactancia no depende de la temperatura, así que $u_{Xcc}$ se mantiene y solo cambia la parte resistiva: $u_{Rcc,75}=P_{cc,75}/S_n$ y $u_{cc,75}=\sqrt{u_{Rcc,75}^{2}+u_{Xcc}^{2}}$.`}</P>
+        <TemperatureLossesFigure />
         <Callout title="Chequeo de consistencia">
           <P>{String.raw`$P_{ad,t}$ sale como una diferencia de números parecidos. Si da negativa, los datos son inconsistentes: las pérdidas Joule calculadas superan a $P_{cc}$.`}</P>
         </Callout>

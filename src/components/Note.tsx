@@ -16,12 +16,12 @@ export function NotePage({
     <main className="mx-auto max-w-3xl px-4 py-8">
       <Link
         href="/apuntes"
-        className="text-muted hover:text-foreground text-sm"
+        className="text-sm text-muted hover:text-foreground"
       >
         ← Apuntes
       </Link>
       <h1 className="mt-2 text-2xl font-semibold tracking-tight">{title}</h1>
-      <p className="text-muted mt-2">{intro}</p>
+      <p className="mt-2 text-muted">{intro}</p>
       <div className="mt-6 space-y-8">{children}</div>
     </main>
   );
@@ -58,7 +58,7 @@ export function Eq({ tex, n }: { tex: string; n?: string }) {
       <div className="min-w-0 flex-1">
         <Tex tex={tex} block />
       </div>
-      {n && <span className="text-muted text-sm">({n})</span>}
+      {n && <span className="text-sm text-muted">({n})</span>}
     </div>
   );
 }
@@ -72,7 +72,7 @@ export function Callout({
   children: ReactNode;
 }) {
   return (
-    <aside className="border-border bg-card border-l-accent rounded-lg border border-l-4 p-3 text-sm">
+    <aside className="rounded-lg border border-l-4 border-border border-l-accent bg-card p-3 text-sm">
       <strong>{title}</strong>
       <div className="mt-1 space-y-2">{children}</div>
     </aside>
@@ -84,7 +84,7 @@ export function TryIt({ href, children }: { href: string; children: string }) {
   return (
     <Link
       href={href}
-      className="border-border bg-card hover:border-accent inline-block rounded-lg border px-3 py-2 text-sm"
+      className="inline-block rounded-lg border border-border bg-card px-3 py-2 text-sm hover:border-accent"
     >
       {children} →
     </Link>

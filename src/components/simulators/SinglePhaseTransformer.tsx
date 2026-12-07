@@ -130,7 +130,7 @@ export function SinglePhaseTransformer() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-muted text-sm">Datos de ejemplo:</span>
+        <span className="text-sm text-muted">Datos de ejemplo:</span>
         {(Object.keys(PRESETS) as PresetId[]).map((id) => (
           <Pill
             key={id}
@@ -141,7 +141,7 @@ export function SinglePhaseTransformer() {
           </Pill>
         ))}
       </div>
-      <p className="text-muted text-xs">{preset.source}</p>
+      <p className="text-xs text-muted">{preset.source}</p>
 
       {/* key remounts the uncontrolled fields when the preset changes */}
       <div key={presetId} className="grid gap-6 lg:grid-cols-2">
@@ -211,7 +211,7 @@ export function SinglePhaseTransformer() {
             onChange={(side) => setSc({ ...sc, side })}
           />
           {scNotRated && (
-            <p className="text-muted mt-2 text-xs">
+            <p className="mt-2 text-xs text-muted">
               <Rich text="$I_{cc} \neq I_n$: se lleva a corriente nominal con $P_{cc}\,(I_n/I_{cc})^2$ y $U_{cc}\,(I_n/I_{cc})$." />
             </p>
           )}
@@ -219,7 +219,7 @@ export function SinglePhaseTransformer() {
 
         <Card title="Parámetros del circuito equivalente">
           {!valid && (
-            <p className="border-accent-2 text-accent-2 mb-3 rounded-md border p-2 text-sm">
+            <p className="mb-3 rounded-md border border-accent-2 p-2 text-sm text-accent-2">
               <Rich text="Datos inconsistentes: $u_{cc} < u_{Rcc}$ o $Y_0 < G_p$. Revisá los ensayos." />
             </p>
           )}
@@ -236,7 +236,7 @@ export function SinglePhaseTransformer() {
             />
           </div>
           <table className="mt-4 w-full text-sm">
-            <thead className="text-muted text-left text-xs">
+            <thead className="text-left text-xs text-muted">
               <tr>
                 <th className="py-1 font-normal">Referido a</th>
                 <th className="font-normal">
@@ -270,7 +270,7 @@ export function SinglePhaseTransformer() {
               </tr>
             </tbody>
           </table>
-          <p className="text-muted mt-3 text-xs">
+          <p className="mt-3 text-xs text-muted">
             <Rich
               text={`$P_{cc}$ a $I_n$ = ${fmt(scp.PccN, 0)} W · $U_{cc}$ a $I_n$ = ${fmt(scp.UccN, 1)} V · $\\varphi_{cc}$ = ${deg(scp.phiCC)}`}
             />
@@ -434,7 +434,7 @@ export function SinglePhaseTransformer() {
               },
             ]}
           />
-          <p className="text-muted mt-3 text-sm">
+          <p className="mt-3 text-sm text-muted">
             <Rich text="Con $c$ fijo, el extremo de $U_2$ describe una circunferencia de centro B: la regulación es máxima cuando $U_{20}$ y $U_2$ están alineadas ($\varphi_2 = \varphi_{cc}$) y vale $c\cdot z_e$. Con carga capacitiva puede ser negativa: la tensión sube con la carga." />
           </p>
         </Card>
@@ -451,7 +451,7 @@ function SideSelect({
   onChange: (s: Side) => void;
 }) {
   return (
-    <div className="text-muted mt-2 flex items-center gap-2 text-xs">
+    <div className="mt-2 flex items-center gap-2 text-xs text-muted">
       Medido en el
       {([1, 2] as const).map((s) => (
         <button

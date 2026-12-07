@@ -7,6 +7,7 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import { EfficiencyFigure } from "@/components/diagrams/CurveFigures";
 
 export const metadata: Metadata = {
   title: "Rendimiento y pérdidas",
@@ -40,6 +41,7 @@ export default function Page() {
         <Callout title="El máximo no depende del factor de potencia">
           <P>{String.raw`$c_{\eta max}$ sale solo de $P_0$ y $P_{cc}$. El $\cos\varphi$ cambia el valor de $\eta_{max}$, pero no la carga a la que ocurre.`}</P>
         </Callout>
+        <EfficiencyFigure />
       </NoteSection>
 
       <NoteSection title="3 · Ejemplo: 500 kVA, 10000/1000 V">

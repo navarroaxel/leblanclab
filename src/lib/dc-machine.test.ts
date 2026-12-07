@@ -6,6 +6,7 @@ import {
   emfFromField,
   excitationFromTorque,
   fieldFromEmf,
+  reducedVoltagePoint,
   rpmToRadS,
   selfExcitation,
   shuntMotor,
@@ -147,5 +148,72 @@ describe("self-excitation (field current in amperes, Nf = 1000)", () => {
     expect(selfExcitation(curve, 50).E).toBeGreaterThan(
       selfExcitation(curve, 100).E,
     );
+  });
+});
+
+describe("shunt motor at reduced voltage (parcial 2023-12-19, teórico 2)", () => {
+  // The statement asks for the approximate effect of halving U with If and
+  // the output power constant. The data below are illustrative.
+  it("without armature resistance: Ia doubles and the speed halves", () => {
+    const r = reducedVoltagePoint({
+      U: 230,
+      newU: 115,
+      ra: 0,
+      Ia: 50,
+      speedRpm: 1500,
+      keep: "power",
+    });
+    expect(r.feasible).toBe(true);
+    expect(r.Ia).toBeCloseTo(100, 10);
+    expect(r.speedRpm).toBeCloseTo(750, 10);
+  });
+
+  it("with a small ra the exact point stays close to the approximation", () => {
+    const r = reducedVoltagePoint({
+      U: 230,
+      newU: 115,
+      ra: 0.1,
+      Ia: 50,
+      speedRpm: 1500,
+      keep: "power",
+    });
+    expect(r.feasible).toBe(true);
+    // E = 225 V, Pem = 11250 W → 0.1·Ia² − 115·Ia + 11250 = 0
+    expect(r.Ia).toBeCloseTo(
+      (115 - Math.sqrt(115 ** 2 - 4 * 0.1 * 11250)) / 0.2,
+      10,
+    );
+    expect(r.Ia).toBeCloseTo(107.96, 2);
+    expect(r.E * r.Ia).toBeCloseTo(11250, 6); // the electromagnetic power is kept
+    expect(r.speedRpm).toBeCloseTo((1500 * r.E) / 225, 10);
+    expect(r.Ia / r.approx.Ia - 1).toBeLessThan(0.1);
+  });
+
+  it("with the armature drop of the 70 HP motor (17 % of U) halving U has no solution", () => {
+    const r = reducedVoltagePoint({
+      U: 230,
+      newU: 115,
+      ra: 0.2,
+      Ia: 200,
+      speedRpm: 1200,
+      keep: "power",
+    });
+    expect(r.feasible).toBe(false);
+    expect(Number.isNaN(r.Ia)).toBe(true);
+  });
+
+  it("constant torque keeps Ia and the speed falls with E", () => {
+    const r = reducedVoltagePoint({
+      U: 230,
+      newU: 115,
+      ra: 0.2,
+      Ia: 200,
+      speedRpm: 1200,
+      keep: "torque",
+    });
+    expect(r.feasible).toBe(true);
+    expect(r.Ia).toBe(200);
+    expect(r.E).toBeCloseTo(115 - 40, 10);
+    expect(r.speedRpm).toBeCloseTo((1200 * 75) / 190, 8);
   });
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import type { PhasorDiagram as Phasors, Vec } from "@/lib/transformer";
+import { r2 } from "@/lib/svg";
 
 const W = 520;
 const H = 300;
@@ -21,12 +22,27 @@ interface Arrow {
 export function PhasorDiagram({
   phasors,
   phi,
-  magnification,
+  magnification = 1,
+  caption,
 }: {
   phasors: Phasors;
   phi: number;
-  magnification: number;
+  magnification?: number;
+  /** replaces the default caption (study notes use their own text) */
+  caption?: string;
 }) {
+  if (
+    !Number.isFinite(phi) ||
+    [phasors.U2, phasors.A, phasors.B].some(
+      (v) => !Number.isFinite(v[0]) || !Number.isFinite(v[1]),
+    )
+  ) {
+    return (
+      <p className="text-sm text-muted">
+        No se puede dibujar el diagrama con estos datos.
+      </p>
+    );
+  }
   const O: Vec = [0, 0];
   // I2 is drawn without scale (direction only) with a fixed length
   const iLen = 0.4;
@@ -61,12 +77,12 @@ export function PhasorDiagram({
     (W - 2 * PAD) / (maxX - minX || 1),
     (H - 2 * PAD) / (maxY - minY || 1),
   );
-  const tx = (x: number) => PAD + (x - minX) * scale;
-  const ty = (y: number) => H - PAD - (y - minY) * scale;
+  const tx = (x: number) => r2(PAD + (x - minX) * scale);
+  const ty = (y: number) => r2(H - PAD - (y - minY) * scale);
 
   // arc from the real axis to I2 (angle −φ)
   const r = 0.18;
-  const arc = `M ${tx(r)} ${ty(0)} A ${r * scale} ${r * scale} 0 0 ${phi >= 0 ? 1 : 0} ${tx(r * Math.cos(phi))} ${ty(-r * Math.sin(phi))}`;
+  const arc = `M ${tx(r)} ${ty(0)} A ${r2(r * scale)} ${r2(r * scale)} 0 0 ${phi >= 0 ? 1 : 0} ${tx(r * Math.cos(phi))} ${ty(-r * Math.sin(phi))}`;
 
   return (
     <figure>
@@ -92,8 +108,8 @@ export function PhasorDiagram({
             y2 - head * Math.sin(angle + 0.4),
           ];
           // label pushed outwards, perpendicular to the vector
-          const lx = (x1 + x2) / 2 + 12 * Math.sin(angle);
-          const ly = (y1 + y2) / 2 - 12 * Math.cos(angle);
+          const lx = r2((x1 + x2) / 2 + 12 * Math.sin(angle));
+          const ly = r2((y1 + y2) / 2 - 12 * Math.cos(angle));
           return (
             <g key={a.label}>
               <line
@@ -106,7 +122,7 @@ export function PhasorDiagram({
                 strokeDasharray={a.dash}
               />
               <polygon
-                points={`${x2},${y2} ${h1[0]},${h1[1]} ${h2[0]},${h2[1]}`}
+                points={`${x2},${y2} ${r2(h1[0])},${r2(h1[1])} ${r2(h2[0])},${r2(h2[1])}`}
                 fill={a.color}
               />
               <text
@@ -132,9 +148,9 @@ export function PhasorDiagram({
         </text>
         <circle cx={tx(0)} cy={ty(0)} r="3" fill="var(--foreground)" />
       </svg>
-      <figcaption className="text-muted text-xs">
-        Caídas ampliadas ×{magnification}; I₂ sin escala. U₂ tomada como
-        referencia (1∠0).
+      <figcaption className="text-xs text-muted">
+        {caption ??
+          `Caídas ampliadas ×${magnification}; I₂ sin escala. U₂ tomada como referencia (1∠0).`}
       </figcaption>
     </figure>
   );

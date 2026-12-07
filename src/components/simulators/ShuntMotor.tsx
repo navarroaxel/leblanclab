@@ -112,7 +112,7 @@ export function ShuntMotorCard() {
           </Pill>
         ))}
       </div>
-      <p className="text-muted mb-4 text-sm">
+      <p className="mb-4 text-sm text-muted">
         <Rich text={PRESETS[presetId].source} />
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -167,13 +167,13 @@ export function ShuntMotorCard() {
                 active={cfg.currentKind === "line"}
                 onClick={() => set("currentKind", "line")}
               >
-                Corriente de línea $I$
+                <Rich text="Corriente de línea $I$" />
               </Pill>
               <Pill
                 active={cfg.currentKind === "armature"}
                 onClick={() => set("currentKind", "armature")}
               >
-                Corriente de armadura $I_a$
+                <Rich text="Corriente de armadura $I_a$" />
               </Pill>
             </div>
             <div className="max-w-40">
@@ -185,7 +185,7 @@ export function ShuntMotorCard() {
               />
             </div>
           </div>
-          <p className="text-muted text-xs">
+          <p className="text-xs text-muted">
             <Rich text="$U=E+I_a r_a+\Delta U_b$, $E=K\Phi\,\Omega$, $T_e=K\Phi\,I_a$ y $I=I_a+I_f$ con $I_f=U/r_f$. El par electromagnético $T_e=P_{em}/\Omega$ no es el par útil en el eje." />
           </p>
         </div>
@@ -223,7 +223,7 @@ export function ShuntMotorCard() {
               <PowerBalance m={m} />
             </>
           ) : (
-            <p className="text-muted text-sm">
+            <p className="text-sm text-muted">
               Revisá los datos: con esos valores la corriente de armadura, la
               fem o la potencia en el eje no son positivas.
             </p>
@@ -253,7 +253,7 @@ function PowerBalance({ m }: { m: ReturnType<typeof shuntMotor> }) {
           className="grid grid-cols-[1fr_5.5rem] items-center gap-3"
         >
           <div>
-            <div className="text-muted text-xs">
+            <div className="text-xs text-muted">
               <Rich text={label} />
             </div>
             <div

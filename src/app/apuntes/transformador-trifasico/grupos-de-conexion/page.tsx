@@ -7,6 +7,10 @@ import {
   P,
   TryIt,
 } from "@/components/Note";
+import {
+  GroupFigure,
+  LoadedGroupFigure,
+} from "@/components/diagrams/GroupFigure";
 
 export const metadata: Metadata = {
   title: "Grupos de conexión y cargas desequilibradas",
@@ -40,6 +44,12 @@ export default function Page() {
         <Callout title="Cómo se arma el esquema">
           <P>{String.raw`Cada columna tiene una bobina de AT y una de BT con la misma polaridad: los puntos del mismo lado. Se cierra cada lado con la conexión que pide el grupo y se dibuja el diagrama fasorial a partir de las bobinas. Un cambio de hora en un trafo de un mismo tipo (por ejemplo Dy5 a Dy11) es solo una reconexión de los terminales de BT.`}</P>
         </Callout>
+        <P>{String.raw`Los grupos de los exámenes, dibujados: la conexión de los bobinados, los fasores de los dos lados y el reloj. En Dy5 los bobinados de BT están invertidos respecto de Dy11, y eso suma $180^\circ$ al desfase.`}</P>
+        <div className="space-y-10">
+          <GroupFigure name="Dy5" />
+          <GroupFigure name="Yd11" />
+          <GroupFigure name="Yd7" />
+        </div>
       </NoteSection>
 
       <NoteSection title="3 · Equilibrio de fmm por columna">
@@ -60,6 +70,7 @@ export default function Page() {
         />
         <P>{String.raw`Con $a_f=38{,}1/13{,}2=2{,}886$, las corrientes de AT (estrella, línea igual a fase) son $1{,}01\,\mathrm{A}$, $-2{,}02\,\mathrm{A}$ y $1{,}01\,\mathrm{A}$.`}</P>
         <P>{String.raw`El bobinado cargado con 5,83 A supera sus 5,05 A nominales: está al $5{,}83/5{,}05=2/\sqrt{3}=115\,\%$. Lo mismo pasa en AT, donde la corriente de 2,02 A es el 115 % de 1,75 A. Aunque la carga sea igual a la corriente nominal de línea, un solo bobinado de cada lado queda sobrecargado.`}</P>
+        <LoadedGroupFigure scenario="yd11-uv" />
       </NoteSection>
 
       <NoteSection title="5 · Fase – neutro en Dy5">
@@ -69,6 +80,7 @@ export default function Page() {
         <Callout title="Por qué no con Yy">
           <P>{String.raw`Una carga fase–neutro lleva corriente homopolar. Con el primario en triángulo, esa componente circula por el triángulo y no sale a la línea. En un Yy sin neutro de AT no tiene camino: aparece flujo homopolar y la tensión de fase se desplaza. El modelo ideal ya no vale.`}</P>
         </Callout>
+        <LoadedGroupFigure scenario="dy5-neutral" />
       </NoteSection>
 
       <NoteSection title="6 · Carga trifásica con una fase abierta">
@@ -79,6 +91,7 @@ export default function Page() {
           n="6"
         />
         <P>{String.raw`Por la fase abierta no pasa corriente. Los bobinados de BT $v$ y $w$ llevan 625 A (el 87 % de la nominal), los de AT $625/57{,}16=10{,}93\,\mathrm{A}$, y las líneas de AT quedan en $10{,}93$, $10{,}93$ y $21{,}87\,\mathrm{A}$.`}</P>
+        <LoadedGroupFigure scenario="dy5-open" />
         <TryIt href="/simuladores/trafo-trifasico">
           Probar los casos en el simulador
         </TryIt>

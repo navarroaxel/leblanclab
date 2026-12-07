@@ -34,14 +34,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="font-semibold">
               LeBlanc Lab
             </Link>
-            <Link href="/apuntes" className="text-muted hover:text-foreground">
+            <Link href="/notes" className="text-muted hover:text-foreground">
               Apuntes
             </Link>
             <Link
-              href="/simuladores"
+              href="/simulators"
               className="text-muted hover:text-foreground"
             >
               Simuladores
+            </Link>
+            <Link href="/labs" className="text-muted hover:text-foreground">
+              Labs
             </Link>
           </nav>
         </header>

@@ -1,6 +1,6 @@
 # Fase 1 — Transformador monofásico y valores relativos
 
-Simulador: `/simuladores/transformador-monofasico` (`src/lib/transformer.ts`).
+Simulador: `/simulators/transformador-monofasico` (`src/lib/transformer.ts`).
 El apunte 03 de Lemozy (transformador real / circuito equivalente) no está: usar las slides de Wulf `01-valores-nominales-y-relativos` y `03-ensayos-en-transformadores`.
 
 ## Teoría (orden de estudio)
@@ -34,7 +34,7 @@ El apunte 03 de Lemozy (transformador real / circuito equivalente) no está: usa
 
 - Reactor con entrehierro (parcial 2025-12-23 tema A) y calentamiento (IRAM 2018): sin simulador ni apunte.
 
-## Hecho: apuntes (`/apuntes`)
+## Hecho: apuntes (`/notes`)
 
 - Ensayos y circuito equivalente
 - Rendimiento y pérdidas

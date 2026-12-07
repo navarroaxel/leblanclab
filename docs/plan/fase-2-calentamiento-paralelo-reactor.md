@@ -2,13 +2,13 @@
 
 El alcance sale de los exámenes de `docs/sources/discord/examenes` (parciales 1 y finales 2021–2025), no del plan inicial: ahí el trifásico casi no aparece y estos cuatro temas se repiten.
 
-| Tema                                            | Dónde aparece                                                                                                   | Estado                                                            |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Calentamiento (θmax, τ1/τ2, régimen de carga)   | Final 2024-07-22, parcial 1 recup. 2024-12-17, teórico 2 del 2025-12-23, final resuelto sin fecha               | **Simulador `/simuladores/calentamiento`** + apunte               |
-| Dos trafos en paralelo con fasorial             | Parciales 1 recup. 2024-12-17 tema A (ZA=ZB, XA/RA > XB/RB, aA=aB, R-C) y 2025-12-23 tema A (ZA=ZB, aA<aB, R-L) | **Simulador `/simuladores/transformadores-en-paralelo`** + apunte |
-| Reactor con entrehierro (Im, Ip, I0, fem)       | Parcial 1 recup. 2025-12-23 tema A; slides Wulf `00a`/`00b`; apunte Lemozy 01                                   | **Simulador `/simuladores/reactor`** + apunte                     |
-| Conexión V-V y trafos monofásicos en trifásico  | Final 2021-03-10 pregunta 2                                                                                     | **Simulador `/simuladores/conexion-v-v`** + apunte                |
-| Reactancia de magnetización vs. tensión (vacío) | Parcial 1 recup. 2024-12-17 tema A, teórico 2                                                                   | Pendiente (apunte, curva de saturación)                           |
+| Tema                                            | Dónde aparece                                                                                                   | Estado                                                           |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Calentamiento (θmax, τ1/τ2, régimen de carga)   | Final 2024-07-22, parcial 1 recup. 2024-12-17, teórico 2 del 2025-12-23, final resuelto sin fecha               | **Simulador `/simulators/calentamiento`** + apunte               |
+| Dos trafos en paralelo con fasorial             | Parciales 1 recup. 2024-12-17 tema A (ZA=ZB, XA/RA > XB/RB, aA=aB, R-C) y 2025-12-23 tema A (ZA=ZB, aA<aB, R-L) | **Simulador `/simulators/transformadores-en-paralelo`** + apunte |
+| Reactor con entrehierro (Im, Ip, I0, fem)       | Parcial 1 recup. 2025-12-23 tema A; slides Wulf `00a`/`00b`; apunte Lemozy 01                                   | **Simulador `/simulators/reactor`** + apunte                     |
+| Conexión V-V y trafos monofásicos en trifásico  | Final 2021-03-10 pregunta 2                                                                                     | **Simulador `/simulators/conexion-v-v`** + apunte                |
+| Reactancia de magnetización vs. tensión (vacío) | Parcial 1 recup. 2024-12-17 tema A, teórico 2                                                                   | Pendiente (apunte, curva de saturación)                          |
 
 ## Calentamiento (hecho)
 

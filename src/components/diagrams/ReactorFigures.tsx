@@ -8,6 +8,10 @@ export function ReactorCoreSketch() {
   const B = 220;
   const wall = 50;
   const gapY = (T + B) / 2;
+  // the winding sits in the window: between the two yokes
+  const TURNS = 6;
+  const TURN_PITCH = 12;
+  const TURN_Y0 = T + wall + 8;
   return (
     <figure>
       <svg
@@ -49,19 +53,23 @@ export function ReactorCoreSketch() {
           strokeWidth="1.5"
           strokeDasharray="4 3"
         />
-        {/* coil on the left leg */}
-        {Array.from({ length: 6 }, (_, i) => (
-          <ellipse
-            key={i}
-            cx={L + wall / 2}
-            cy={T + 40 + i * 24}
-            rx={wall / 2 + 10}
-            ry="9"
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="2.2"
-          />
-        ))}
+        {/* coil on the left leg: turns drawn across the leg face, inside its width and
+            inside the height of the window (never over the yokes) */}
+        {Array.from({ length: TURNS }, (_, i) => {
+          const y = TURN_Y0 + i * TURN_PITCH;
+          return (
+            <line
+              key={i}
+              x1={L}
+              y1={y + 4}
+              x2={L + wall}
+              y2={y - 4}
+              stroke="var(--accent)"
+              strokeWidth="3"
+              strokeLinecap="butt"
+            />
+          );
+        })}
         <text
           x={L - 28}
           y={(T + B) / 2 + 4}
@@ -117,15 +125,15 @@ export function ReactorCoreSketch() {
         >
           sección S
         </text>
-        {/* terminals */}
+        {/* terminals: leads from the first and the last turn */}
         <path
-          d={`M ${L + wall / 2 - 36} ${T + 40} H 60 V 90`}
+          d={`M ${L} ${TURN_Y0 + 4} H 60 V ${TURN_Y0 + 14}`}
           fill="none"
           stroke="var(--foreground)"
           strokeWidth="1.5"
         />
         <path
-          d={`M ${L + wall / 2 - 36} ${T + 40 + 5 * 24} H 60 V 160`}
+          d={`M ${L} ${TURN_Y0 + (TURNS - 1) * TURN_PITCH + 4} H 60 V ${TURN_Y0 + (TURNS - 1) * TURN_PITCH - 6}`}
           fill="none"
           stroke="var(--foreground)"
           strokeWidth="1.5"

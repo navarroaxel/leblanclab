@@ -6,19 +6,22 @@ import { Rich, Tex } from "@/components/Tex";
 export function NotePage({
   title,
   intro,
+  back = { href: "/notes", label: "Apuntes" },
   children,
 }: {
   title: string;
   intro: string;
+  /** where the "back" link at the top goes (study notes by default) */
+  back?: { href: string; label: string };
   children: ReactNode;
 }) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
       <Link
-        href="/apuntes"
+        href={back.href}
         className="text-sm text-muted hover:text-foreground"
       >
-        ← Apuntes
+        ← {back.label}
       </Link>
       <h1 className="mt-2 text-2xl font-semibold tracking-tight">{title}</h1>
       <p className="mt-2 text-muted">{intro}</p>
@@ -84,7 +87,7 @@ export function TryIt({ href, children }: { href: string; children: string }) {
   return (
     <Link
       href={href}
-      className="inline-block rounded-lg border border-border bg-card px-3 py-2 text-sm hover:border-accent"
+      className="mr-2 mb-2 inline-block rounded-lg border border-border bg-card px-3 py-2 text-sm hover:border-accent"
     >
       {children} →
     </Link>

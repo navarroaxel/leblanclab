@@ -4,15 +4,15 @@ El alcance sale de los parciales 2 y de los finales en `docs/sources/discord/exa
 
 **Hallazgo importante:** el parcial 2 no es solo continua. En los cinco parciales 2 hay un problema de motor derivación (2024-12-03 B, 2025-12-02 A) o de **trafo trifásico con grupo de conexión** (Yd11, Dy5, Yd7), y los teóricos incluyen autotransformador, Scott, banco Y-Δ en vacío y transitorios del trafo. Eso queda como **Fase 3b**.
 
-| Tema                                                | Dónde aparece                                                    | Estado                                                                |
-| --------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Motor derivación: E, Te vs. par útil, η, balance    | Parcial 2025-12-02 A, parcial 2024-12-03 B, ejercicio resuelto 1 | **Simulador** `/simuladores/maquinas-de-continua` + apunte            |
-| Generador compuesto largo/corto                     | Final 2024-07-22 (teórico), ejercicio resuelto 4                 | **Simulador** + apunte                                                |
-| Curva de vacío, autoexcitación, dimensionado        | Parcial 2025-12-02 B (teórico 1), ejercicio resuelto 5           | **Simulador** + apunte                                                |
-| Motor serie: estabilidad con curvas mecánicas       | Parcial 2026-12-01 A (teórico 1)                                 | **Simulador `/simuladores/motor-serie`** + apunte                     |
-| Motor derivación con tensión reducida               | Parcial 2023-12-19 (teórico 2): U/2, If y potencia constantes    | **Panel en `/simuladores/maquinas-de-continua`** + sección del apunte |
-| Arrollamiento del inducido (desarrollo, escobillas) | Final 2021-03-10 pregunta 2 (6 ranuras, 2 polos, imbricado)      | **Simulador `/simuladores/arrollamiento-inducido`** + apunte          |
-| Reacción de armadura, característica externa        | Final 2024-07-22 (gráfico de características externas)           | **Simulador `/simuladores/caracteristicas-externas`** + apunte        |
+| Tema                                                | Dónde aparece                                                    | Estado                                                               |
+| --------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Motor derivación: E, Te vs. par útil, η, balance    | Parcial 2025-12-02 A, parcial 2024-12-03 B, ejercicio resuelto 1 | **Simulador** `/simulators/maquinas-de-continua` + apunte            |
+| Generador compuesto largo/corto                     | Final 2024-07-22 (teórico), ejercicio resuelto 4                 | **Simulador** + apunte                                               |
+| Curva de vacío, autoexcitación, dimensionado        | Parcial 2025-12-02 B (teórico 1), ejercicio resuelto 5           | **Simulador** + apunte                                               |
+| Motor serie: estabilidad con curvas mecánicas       | Parcial 2026-12-01 A (teórico 1)                                 | **Simulador `/simulators/motor-serie`** + apunte                     |
+| Motor derivación con tensión reducida               | Parcial 2023-12-19 (teórico 2): U/2, If y potencia constantes    | **Panel en `/simulators/maquinas-de-continua`** + sección del apunte |
+| Arrollamiento del inducido (desarrollo, escobillas) | Final 2021-03-10 pregunta 2 (6 ranuras, 2 polos, imbricado)      | **Simulador `/simulators/arrollamiento-inducido`** + apunte          |
+| Reacción de armadura, característica externa        | Final 2024-07-22 (gráfico de características externas)           | **Simulador `/simulators/caracteristicas-externas`** + apunte        |
 
 ## Hecho
 
@@ -42,15 +42,15 @@ Validado con las resoluciones manuscritas y los enunciados (`src/lib/three-phase
 - Ejercicio resuelto 2 (Dy5 500 kVA, fase–neutro nominal): líneas AT 12,63 A, 0 y −12,63 A.
 - Parcial 2026-12-01 A (Dy5, 400 kW cos φ 0,8): con las tres fases, 721,7 A en BT y 12,63 A por bobinado de AT; con la fase u abierta, 625 A en v y w, 10,93 A por bobinado de AT y líneas de AT 10,93 / 10,93 / 21,87 A.
 
-| Tema                                                                           | Estado                                                         |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| Grupo de conexión, índice horario, fases y líneas en AT y BT                   | **Simulador `/simuladores/trafo-trifasico`** + apunte          |
-| Carga monofásica entre dos fases (Yd11), fase–neutro (Dy5), fase abierta (Dy5) | **Simulador** + apunte                                         |
-| Autotransformador reductor: fem, fmm, corrientes, tensiones, potencias         | **Simulador `/simuladores/autotransformador`** + apunte        |
-| Banco Y-Δ de monofásicos en vacío, triángulo abierto y cerrado                 | **Simulador `/simuladores/banco-estrella-triangulo`** + apunte |
-| Conexión Scott                                                                 | **Simulador `/simuladores/conexion-scott`** + apunte           |
-| Transitorio de cortocircuito y de conexión en vacío                            | **Simulador `/simuladores/transitorios`** + apunte             |
-| Parámetros del circuito equivalente trifásico (ensayos e instrumentos)         | **Simulador `/simuladores/parametros-trifasico`** + apunte     |
+| Tema                                                                           | Estado                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| Grupo de conexión, índice horario, fases y líneas en AT y BT                   | **Simulador `/simulators/trafo-trifasico`** + apunte          |
+| Carga monofásica entre dos fases (Yd11), fase–neutro (Dy5), fase abierta (Dy5) | **Simulador** + apunte                                        |
+| Autotransformador reductor: fem, fmm, corrientes, tensiones, potencias         | **Simulador `/simulators/autotransformador`** + apunte        |
+| Banco Y-Δ de monofásicos en vacío, triángulo abierto y cerrado                 | **Simulador `/simulators/banco-estrella-triangulo`** + apunte |
+| Conexión Scott                                                                 | **Simulador `/simulators/conexion-scott`** + apunte           |
+| Transitorio de cortocircuito y de conexión en vacío                            | **Simulador `/simulators/transitorios`** + apunte             |
+| Parámetros del circuito equivalente trifásico (ensayos e instrumentos)         | **Simulador `/simulators/parametros-trifasico`** + apunte     |
 
 Limitaciones del modelo: no hay impedancia ni corriente de vacío, así que no calcula regulación ni la tensión que se desplaza con carga desequilibrada; los esquemas de bobinados no se dibujan, solo el fasorial; no incluye las conexiones zigzag ni los grupos de horas pares con triángulo en ambos lados (Dd2, Dd4, ...).
 

@@ -25,12 +25,15 @@ export function EnergizationCard() {
   const [RPct, setR] = useState(1);
 
   const valid = i0Pct > 0 && knee > 0 && Lsat > 0 && RPct >= 0;
-  const params: EnergizationParams = {
-    im0Peak: (Math.SQRT2 * i0Pct) / 100,
-    knee,
-    Lsat,
-    Rpu: RPct / 100,
-  };
+  const params = useMemo<EnergizationParams>(
+    () => ({
+      im0Peak: (Math.SQRT2 * i0Pct) / 100,
+      knee,
+      Lsat,
+      Rpu: RPct / 100,
+    }),
+    [i0Pct, knee, Lsat, RPct],
+  );
   const alpha = (alphaDeg * Math.PI) / 180;
 
   const samples = useMemo(
@@ -38,16 +41,7 @@ export function EnergizationCard() {
       valid
         ? energization(params, alpha, lambdaR, CYCLES * 2 * Math.PI, 30)
         : [],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      valid,
-      params.im0Peak,
-      params.knee,
-      params.Lsat,
-      params.Rpu,
-      alpha,
-      lambdaR,
-    ],
+    [valid, params, alpha, lambdaR],
   );
 
   const peakFlux = samples.reduce((m, s) => Math.max(m, Math.abs(s.lambda)), 0);

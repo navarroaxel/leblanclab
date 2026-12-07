@@ -48,16 +48,21 @@ export function SeriesMotorCard() {
     J > 0 &&
     loadRefRpm > 0;
   const wN = rpmToRad(nN);
-  const motor = valid ? seriesMotorFromRatedPoint(U, R, IaN, wN) : null;
+  const motor = useMemo(
+    () => (valid ? seriesMotorFromRatedPoint(U, R, IaN, wN) : null),
+    [valid, U, R, IaN, wN],
+  );
   const n = LOADS[loadId].n ?? customN;
   const Tn = motor ? seriesTorque(motor, wN) : 0;
-  const load = powerLawLoad(n, (loadPct / 100) * Tn, rpmToRad(loadRefRpm));
+  const load = useMemo(
+    () => powerLawLoad(n, (loadPct / 100) * Tn, rpmToRad(loadRefRpm)),
+    [n, loadPct, Tn, loadRefRpm],
+  );
 
   const wMax = wN * 3;
   const points = useMemo(
     () => (motor ? operatingPoints(motor, load, wMax) : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [motor?.k, motor?.U, motor?.R, load.c, load.n, wMax],
+    [motor, load, wMax],
   );
   const target = points.find((p) => p.stable) ?? points[0];
 
@@ -83,8 +88,7 @@ export function SeriesMotorCard() {
       400,
     );
     return { up, down };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [motor?.k, motor?.U, motor?.R, load.c, load.n, J, target?.omega]);
+  }, [motor, load, wN, J, target]);
 
   const grid = Array.from(
     { length: 121 },

@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <header className="border-b border-border">
-          <nav className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3 text-sm">
+          <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-3 text-sm">
             <Link href="/" className="font-semibold">
               LeBlanc Lab
             </Link>
@@ -46,6 +46,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <Link href="/labs" className="text-muted hover:text-foreground">
               Labs
+            </Link>
+            <Link href="/exams" className="text-muted hover:text-foreground">
+              Exámenes
             </Link>
           </nav>
         </header>

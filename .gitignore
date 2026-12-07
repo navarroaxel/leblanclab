@@ -41,4 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 # Course material: student names and copyrighted books (never publish)
-/docs/sources/
+
+# course material and internal notes (copyrighted, with student names)
+docs/
